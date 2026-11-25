@@ -1,0 +1,99 @@
+{
+  "modelo": "XGBoost",
+  "dataset": "4812 consultas ambulatorias sintéticas por tos o fiebre",
+  "objetivo": "neumonía confirmada por radiografía dentro de 72 h",
+  "features": [
+    "edad",
+    "temp",
+    "spo2",
+    "fr",
+    "fc",
+    "tos_prod",
+    "disnea",
+    "pleur",
+    "epoc"
+  ],
+  "arboles": 95,
+  "umbral": 0.13,
+  "criterio_umbral": "el más alto con recall >= 0.85 en validación",
+  "prevalencia_test": 0.156,
+  "test": {
+    "n": 963,
+    "auroc": 0.922,
+    "auprc": 0.808,
+    "recall_sensibilidad": 0.86,
+    "especificidad": 0.851,
+    "precision_vpp": 0.516,
+    "f1": 0.645,
+    "matriz_confusion": {
+      "VN": 692,
+      "FP": 121,
+      "FN": 21,
+      "VP": 129
+    }
+  },
+  "auroc_entrenamiento": 0.962,
+  "auroc_test_regresion_logistica": 0.924,
+  "subgrupos_test": {
+    "sexo=F": {
+      "n": 519,
+      "auroc": 0.926,
+      "auprc": 0.821,
+      "recall_sensibilidad": 0.878,
+      "especificidad": 0.854,
+      "precision_vpp": 0.529,
+      "f1": 0.661,
+      "matriz_confusion": {
+        "VN": 373,
+        "FP": 64,
+        "FN": 10,
+        "VP": 72
+      }
+    },
+    "sexo=M": {
+      "n": 444,
+      "auroc": 0.918,
+      "auprc": 0.796,
+      "recall_sensibilidad": 0.838,
+      "especificidad": 0.848,
+      "precision_vpp": 0.5,
+      "f1": 0.626,
+      "matriz_confusion": {
+        "VN": 319,
+        "FP": 57,
+        "FN": 11,
+        "VP": 57
+      }
+    },
+    "edad<65": {
+      "n": 782,
+      "auroc": 0.909,
+      "auprc": 0.768,
+      "recall_sensibilidad": 0.847,
+      "especificidad": 0.874,
+      "precision_vpp": 0.491,
+      "f1": 0.622,
+      "matriz_confusion": {
+        "VN": 598,
+        "FP": 86,
+        "FN": 15,
+        "VP": 83
+      }
+    },
+    "edad>=65": {
+      "n": 181,
+      "auroc": 0.93,
+      "auprc": 0.879,
+      "recall_sensibilidad": 0.885,
+      "especificidad": 0.729,
+      "precision_vpp": 0.568,
+      "f1": 0.692,
+      "matriz_confusion": {
+        "VN": 94,
+        "FP": 35,
+        "FN": 6,
+        "VP": 46
+      }
+    }
+  }
+}
