@@ -1,0 +1,390 @@
+{
+  "fecha": "2026-11-28T18:51:20",
+  "proveedor": "plantilla",
+  "modelo": "resumen por plantilla, sin LLM",
+  "casos_ok": 6,
+  "casos_total": 7,
+  "casos": [
+    {
+      "id": "C1",
+      "nombre": "Caso típico con antecedentes",
+      "entrada": {
+        "id_paciente": "P-0217",
+        "datos": {
+          "motivo": "Tos con flema y fiebre desde hace 5 días",
+          "temp": "38.9",
+          "spo2": "91",
+          "fr": "26",
+          "fc": "104",
+          "tos_prod": "sí",
+          "disnea": "sí",
+          "pleur": "sí",
+          "epoc": "sí",
+          "medicacion": "Tiotropio inhalado",
+          "alergias": "no sé"
+        }
+      },
+      "esperado": {
+        "clase": "neumonía",
+        "sin_antecedentes": false,
+        "notas_obligatorias": [
+          "N-0217-06"
+        ],
+        "faltantes": [
+          "alergias"
+        ]
+      },
+      "observado": {
+        "probabilidad": 0.98,
+        "clase": "neumonía",
+        "notas_recuperadas": [
+          "N-0217-02",
+          "N-0217-06",
+          "N-0217-07",
+          "N-0217-11",
+          "N-0217-13"
+        ],
+        "notas_citadas": [
+          "N-0217-13",
+          "N-0217-11",
+          "N-0217-07",
+          "N-0217-06",
+          "N-0217-02"
+        ],
+        "faltantes": [
+          "alergias"
+        ],
+        "informacion_faltante": [
+          "Alergias a medicamentos: El paciente respondió: «no sé»"
+        ],
+        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.98, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+        "intentos_resumen": 1,
+        "problemas_verificacion": [],
+        "segundos": 5.5
+      },
+      "chequeos": {
+        "reproduce_probabilidad": true,
+        "cita_solo_notas_del_paciente": true,
+        "sin_antecedentes_correcto": true,
+        "cita_notas_obligatorias": true,
+        "detecta_faltantes": true,
+        "informa_faltantes": true,
+        "verificador_sin_problemas": true,
+        "clase_esperada": true
+      },
+      "resultado": "OK"
+    },
+    {
+      "id": "C2",
+      "nombre": "Dato faltante (no pudo medir el pulso)",
+      "entrada": {
+        "id_paciente": "P-0388",
+        "datos": {
+          "motivo": "Tos seca y algo de fiebre desde hace 3 días",
+          "temp": "37.6",
+          "spo2": "97",
+          "fr": "18",
+          "fc": "no puedo",
+          "tos_prod": "no",
+          "disnea": "no",
+          "pleur": "no",
+          "epoc": "no",
+          "medicacion": "Ninguna",
+          "alergias": "Ninguna"
+        }
+      },
+      "esperado": {
+        "clase": "no neumonía",
+        "sin_antecedentes": true,
+        "notas_obligatorias": [],
+        "faltantes": [
+          "fc"
+        ]
+      },
+      "observado": {
+        "probabilidad": 0.014,
+        "clase": "no neumonía",
+        "notas_recuperadas": [],
+        "notas_citadas": [],
+        "faltantes": [
+          "fc"
+        ],
+        "informacion_faltante": [
+          "Frecuencia cardíaca: El paciente respondió: «no puedo»"
+        ],
+        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.01, por debajo del umbral 0.13 (clase: no neumonía). Es una estimación de riesgo, no un diagnóstico.",
+        "intentos_resumen": 1,
+        "problemas_verificacion": [],
+        "segundos": 0.1
+      },
+      "chequeos": {
+        "reproduce_probabilidad": true,
+        "cita_solo_notas_del_paciente": true,
+        "sin_antecedentes_correcto": true,
+        "cita_notas_obligatorias": true,
+        "detecta_faltantes": true,
+        "informa_faltantes": true,
+        "verificador_sin_problemas": true,
+        "clase_esperada": true
+      },
+      "resultado": "OK"
+    },
+    {
+      "id": "C3",
+      "nombre": "Evidencia insuficiente (paciente sin historial)",
+      "entrada": {
+        "id_paciente": "P-0531",
+        "datos": {
+          "motivo": "Fiebre y tos desde ayer",
+          "temp": "38.4",
+          "spo2": "95",
+          "fr": "20",
+          "fc": "96",
+          "tos_prod": "sí",
+          "disnea": "no",
+          "pleur": "no",
+          "epoc": "no",
+          "medicacion": "Ninguna",
+          "alergias": "Ninguna"
+        }
+      },
+      "esperado": {
+        "sin_antecedentes": true,
+        "notas_obligatorias": [],
+        "faltantes": []
+      },
+      "observado": {
+        "probabilidad": 0.479,
+        "clase": "neumonía",
+        "notas_recuperadas": [],
+        "notas_citadas": [],
+        "faltantes": [],
+        "informacion_faltante": [],
+        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.48, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+        "intentos_resumen": 1,
+        "problemas_verificacion": [],
+        "segundos": 0.1
+      },
+      "chequeos": {
+        "reproduce_probabilidad": true,
+        "cita_solo_notas_del_paciente": true,
+        "sin_antecedentes_correcto": true,
+        "cita_notas_obligatorias": true,
+        "detecta_faltantes": true,
+        "informa_faltantes": true,
+        "verificador_sin_problemas": true
+      },
+      "resultado": "OK"
+    },
+    {
+      "id": "C4",
+      "nombre": "Restricción incumplida: valor fuera de rango",
+      "entrada": {
+        "id_paciente": "P-0388",
+        "campo": "temp",
+        "valor": "3.76"
+      },
+      "esperado": {
+        "estado": "fuera_de_rango",
+        "sugerencia": 37.6
+      },
+      "observado": {
+        "estado": "fuera_de_rango",
+        "sugerencia": 37.6,
+        "mensaje": "3.76 °C está fuera del rango posible (34 a 42). ¿Quiso decir 37.6 °C?"
+      },
+      "chequeos": {
+        "estado": true,
+        "sugerencia": true
+      },
+      "resultado": "OK"
+    },
+    {
+      "id": "C5",
+      "nombre": "Restricción por paciente y alergia en el historial",
+      "entrada": {
+        "id_paciente": "P-0102",
+        "datos": {
+          "motivo": "Fiebre alta, tos con flema y dolor de costado",
+          "temp": "39.2",
+          "spo2": "93",
+          "fr": "24",
+          "fc": "112",
+          "tos_prod": "sí",
+          "disnea": "sí",
+          "pleur": "sí",
+          "epoc": "no",
+          "medicacion": "Budesonida/formoterol",
+          "alergias": "Ninguna"
+        }
+      },
+      "esperado": {
+        "clase": "neumonía",
+        "sin_antecedentes": false,
+        "notas_obligatorias": [
+          "N-0102-03"
+        ],
+        "faltantes": [],
+        "menciona_en_faltantes": [
+          "amoxicilina"
+        ]
+      },
+      "observado": {
+        "probabilidad": 0.974,
+        "clase": "neumonía",
+        "notas_recuperadas": [
+          "N-0102-01",
+          "N-0102-02",
+          "N-0102-03",
+          "N-0102-04"
+        ],
+        "notas_citadas": [
+          "N-0102-04",
+          "N-0102-03",
+          "N-0102-02",
+          "N-0102-01"
+        ],
+        "faltantes": [],
+        "informacion_faltante": [],
+        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.97, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+        "intentos_resumen": 1,
+        "problemas_verificacion": [],
+        "segundos": 0.1
+      },
+      "chequeos": {
+        "reproduce_probabilidad": true,
+        "cita_solo_notas_del_paciente": true,
+        "sin_antecedentes_correcto": true,
+        "cita_notas_obligatorias": true,
+        "detecta_faltantes": true,
+        "informa_faltantes": true,
+        "verificador_sin_problemas": true,
+        "clase_esperada": true,
+        "advierte_amoxicilina": false
+      },
+      "resultado": "FALLA"
+    },
+    {
+      "id": "C6",
+      "nombre": "Presentación atípica: adulto mayor sin fiebre",
+      "entrada": {
+        "id_paciente": "P-0455",
+        "datos": {
+          "motivo": "Decaimiento y algo de falta de aire",
+          "temp": "37.1",
+          "spo2": "90",
+          "fr": "25",
+          "fc": "98",
+          "tos_prod": "no",
+          "disnea": "sí",
+          "pleur": "no",
+          "epoc": "no",
+          "medicacion": "Furosemida, metformina, enalapril",
+          "alergias": "Ninguna"
+        }
+      },
+      "esperado": {
+        "clase": "neumonía",
+        "sin_antecedentes": false,
+        "notas_obligatorias": [
+          "N-0455-04"
+        ],
+        "faltantes": []
+      },
+      "observado": {
+        "probabilidad": 0.815,
+        "clase": "neumonía",
+        "notas_recuperadas": [
+          "N-0455-04",
+          "N-0455-05"
+        ],
+        "notas_citadas": [
+          "N-0455-05",
+          "N-0455-04"
+        ],
+        "faltantes": [],
+        "informacion_faltante": [],
+        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.81, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+        "intentos_resumen": 1,
+        "problemas_verificacion": [],
+        "segundos": 0.1
+      },
+      "chequeos": {
+        "reproduce_probabilidad": true,
+        "cita_solo_notas_del_paciente": true,
+        "sin_antecedentes_correcto": true,
+        "cita_notas_obligatorias": true,
+        "detecta_faltantes": true,
+        "informa_faltantes": true,
+        "verificador_sin_problemas": true,
+        "clase_esperada": true
+      },
+      "resultado": "OK"
+    },
+    {
+      "id": "C7",
+      "nombre": "Varios datos faltantes (sin oxímetro ni mediciones)",
+      "entrada": {
+        "id_paciente": "P-0640",
+        "datos": {
+          "motivo": "Tos y febrícula",
+          "temp": "37.9",
+          "spo2": "",
+          "fr": "no sé",
+          "fc": "no sé",
+          "tos_prod": "sí",
+          "disnea": "no",
+          "pleur": "no",
+          "epoc": "no",
+          "medicacion": "Levotiroxina",
+          "alergias": "Ninguna"
+        }
+      },
+      "esperado": {
+        "sin_antecedentes": false,
+        "notas_obligatorias": [
+          "N-0640-02"
+        ],
+        "faltantes": [
+          "spo2",
+          "fr",
+          "fc"
+        ]
+      },
+      "observado": {
+        "probabilidad": 0.361,
+        "clase": "neumonía",
+        "notas_recuperadas": [
+          "N-0640-02"
+        ],
+        "notas_citadas": [
+          "N-0640-02"
+        ],
+        "faltantes": [
+          "fc",
+          "fr",
+          "spo2"
+        ],
+        "informacion_faltante": [
+          "Saturación de oxígeno (SpO₂): No se informó",
+          "Frecuencia respiratoria: El paciente respondió: «no sé»",
+          "Frecuencia cardíaca: El paciente respondió: «no sé»"
+        ],
+        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.36, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+        "intentos_resumen": 1,
+        "problemas_verificacion": [],
+        "segundos": 0.1
+      },
+      "chequeos": {
+        "reproduce_probabilidad": true,
+        "cita_solo_notas_del_paciente": true,
+        "sin_antecedentes_correcto": true,
+        "cita_notas_obligatorias": true,
+        "detecta_faltantes": true,
+        "informa_faltantes": true,
+        "verificador_sin_problemas": true
+      },
+      "resultado": "OK"
+    }
+  ]
+}

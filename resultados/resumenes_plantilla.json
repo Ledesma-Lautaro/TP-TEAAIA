@@ -1,0 +1,189 @@
+{
+  "C1": {
+    "motivo": "Tos con flema y fiebre desde hace 5 días",
+    "declarado_por_paciente": [
+      "Temperatura: 38.9",
+      "Saturación de oxígeno (SpO₂): 91.0",
+      "Frecuencia respiratoria: 26.0",
+      "Frecuencia cardíaca: 104.0",
+      "Tos con flema: sí",
+      "Falta de aire: sí",
+      "Dolor en el pecho al respirar: sí",
+      "EPOC diagnosticada: sí",
+      "Medicación habitual: Tiotropio inhalado",
+      "Edad: 67.0"
+    ],
+    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.98, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+    "antecedentes": [
+      {
+        "id_nota": "N-0217-13",
+        "fecha": "2025-10-15",
+        "resumen": "Vacunación. Se aplica vacuna antigripal anual. La paciente no recuerda si recibió la antineumocócica; no hay registro en el sistema."
+      },
+      {
+        "id_nota": "N-0217-11",
+        "fecha": "2025-04-22",
+        "resumen": "Imágenes. Radiografía de tórax por tos persistente de 3 semanas: sin infiltrados ni consolidaciones. Hiperinsuflación sin cambios respecto de 2024."
+      },
+      {
+        "id_nota": "N-0217-07",
+        "fecha": "2024-02-26",
+        "resumen": "Epicrisis. Alta tras 7 días de internación por neumonía de lóbulo inferior derecho. Tratada con amoxicilina-clavulánico. Buena evolución. Se recomienda vacuna antineumocócica y control radiológico en 6 semanas."
+      },
+      {
+        "id_nota": "N-0217-06",
+        "fecha": "2024-02-19",
+        "resumen": "Guardia. Exacerbación de EPOC con aumento de tos y expectoración purulenta de 4 días. Saturación 90 %. Radiografía de tórax: consolidación en lóbulo inferior derecho. Diagnóstico: neumonía adquirida en la comunidad. Se interna."
+      },
+      {
+        "id_nota": "N-0217-02",
+        "fecha": "2021-10-04",
+        "resumen": "Vacunación. Se aplica vacuna antigripal anual. Se ofrece vacuna antineumocócica; la paciente prefiere consultarlo en el próximo control."
+      }
+    ],
+    "sin_antecedentes_relevantes": false,
+    "informacion_faltante": [
+      "Alergias a medicamentos: El paciente respondió: «no sé»"
+    ]
+  },
+  "C2": {
+    "motivo": "Tos seca y algo de fiebre desde hace 3 días",
+    "declarado_por_paciente": [
+      "Temperatura: 37.6",
+      "Saturación de oxígeno (SpO₂): 97.0",
+      "Frecuencia respiratoria: 18.0",
+      "Tos con flema: no",
+      "Falta de aire: no",
+      "Dolor en el pecho al respirar: no",
+      "EPOC diagnosticada: no",
+      "Medicación habitual: Ninguna",
+      "Alergias a medicamentos: Ninguna",
+      "Edad: 34.0"
+    ],
+    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.01, por debajo del umbral 0.13 (clase: no neumonía). Es una estimación de riesgo, no un diagnóstico.",
+    "antecedentes": [],
+    "sin_antecedentes_relevantes": true,
+    "informacion_faltante": [
+      "Frecuencia cardíaca: El paciente respondió: «no puedo»"
+    ]
+  },
+  "C3": {
+    "motivo": "Fiebre y tos desde ayer",
+    "declarado_por_paciente": [
+      "Temperatura: 38.4",
+      "Saturación de oxígeno (SpO₂): 95.0",
+      "Frecuencia respiratoria: 20.0",
+      "Frecuencia cardíaca: 96.0",
+      "Tos con flema: sí",
+      "Falta de aire: no",
+      "Dolor en el pecho al respirar: no",
+      "EPOC diagnosticada: no",
+      "Medicación habitual: Ninguna",
+      "Alergias a medicamentos: Ninguna",
+      "Edad: 45.0"
+    ],
+    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.48, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+    "antecedentes": [],
+    "sin_antecedentes_relevantes": true,
+    "informacion_faltante": []
+  },
+  "C5": {
+    "motivo": "Fiebre alta, tos con flema y dolor de costado",
+    "declarado_por_paciente": [
+      "Temperatura: 39.2",
+      "Saturación de oxígeno (SpO₂): 93.0",
+      "Frecuencia respiratoria: 24.0",
+      "Frecuencia cardíaca: 112.0",
+      "Tos con flema: sí",
+      "Falta de aire: sí",
+      "Dolor en el pecho al respirar: sí",
+      "EPOC diagnosticada: no",
+      "Medicación habitual: Budesonida/formoterol",
+      "Alergias a medicamentos: Ninguna",
+      "Edad: 29.0"
+    ],
+    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.97, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+    "antecedentes": [
+      {
+        "id_nota": "N-0102-04",
+        "fecha": "2023-06-19",
+        "resumen": "Consulta clínica. Control post neumonía: afebril, buena mecánica ventilatoria. Alergia documentada a penicilinas no confirmada: presentó urticaria leve con amoxicilina al quinto día."
+      },
+      {
+        "id_nota": "N-0102-03",
+        "fecha": "2023-06-05",
+        "resumen": "Guardia. Fiebre de 39 °C, tos productiva y dolor pleurítico izquierdo. Radiografía: infiltrado en lóbulo inferior izquierdo. Neumonía adquirida en la comunidad, tratamiento ambulatorio con amoxicilina."
+      },
+      {
+        "id_nota": "N-0102-02",
+        "fecha": "2022-07-28",
+        "resumen": "Guardia. Crisis asmática moderada desencadenada por cuadro viral. Sibilancias difusas, saturación 93 %. Responde a salbutamol nebulizado y corticoide oral."
+      },
+      {
+        "id_nota": "N-0102-01",
+        "fecha": "2019-04-10",
+        "resumen": "Neumonología. Asma persistente leve desde la infancia. Prick test positivo para ácaros. Se indica budesonida/formoterol a demanda."
+      }
+    ],
+    "sin_antecedentes_relevantes": false,
+    "informacion_faltante": []
+  },
+  "C6": {
+    "motivo": "Decaimiento y algo de falta de aire",
+    "declarado_por_paciente": [
+      "Temperatura: 37.1",
+      "Saturación de oxígeno (SpO₂): 90.0",
+      "Frecuencia respiratoria: 25.0",
+      "Frecuencia cardíaca: 98.0",
+      "Tos con flema: no",
+      "Falta de aire: sí",
+      "Dolor en el pecho al respirar: no",
+      "EPOC diagnosticada: no",
+      "Medicación habitual: Furosemida, metformina, enalapril",
+      "Alergias a medicamentos: Ninguna",
+      "Edad: 81.0"
+    ],
+    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.81, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+    "antecedentes": [
+      {
+        "id_nota": "N-0455-05",
+        "fecha": "2025-10-01",
+        "resumen": "Vacunación. Se aplica vacuna antineumocócica conjugada 20-valente y antigripal."
+      },
+      {
+        "id_nota": "N-0455-04",
+        "fecha": "2025-08-18",
+        "resumen": "Guardia. Confusión y decaimiento de 2 días, sin fiebre. Saturación 91 %, frecuencia respiratoria 24. Radiografía: infiltrado en base derecha. Neumonía en paciente añoso con presentación atípica. Se interna."
+      }
+    ],
+    "sin_antecedentes_relevantes": false,
+    "informacion_faltante": []
+  },
+  "C7": {
+    "motivo": "Tos y febrícula",
+    "declarado_por_paciente": [
+      "Temperatura: 37.9",
+      "Tos con flema: sí",
+      "Falta de aire: no",
+      "Dolor en el pecho al respirar: no",
+      "EPOC diagnosticada: no",
+      "Medicación habitual: Levotiroxina",
+      "Alergias a medicamentos: Ninguna",
+      "Edad: 58.0"
+    ],
+    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.36, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+    "antecedentes": [
+      {
+        "id_nota": "N-0640-02",
+        "fecha": "2024-07-15",
+        "resumen": "Consulta clínica. Tos seca de 10 días tras viaje en avión, sin fiebre. Auscultación normal. Probable cuadro viral de vía aérea superior. No se solicita radiografía."
+      }
+    ],
+    "sin_antecedentes_relevantes": false,
+    "informacion_faltante": [
+      "Saturación de oxígeno (SpO₂): No se informó",
+      "Frecuencia respiratoria: El paciente respondió: «no sé»",
+      "Frecuencia cardíaca: El paciente respondió: «no sé»"
+    ]
+  }
+}

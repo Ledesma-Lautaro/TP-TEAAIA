@@ -1,0 +1,191 @@
+{
+  "C1": {
+    "motivo": "Tos con flema y fiebre desde hace 5 días",
+    "declarado_por_paciente": [
+      "Edad: 67 años",
+      "Temperatura corporal: 38.9 °C",
+      "Saturación de oxígeno (SpO₂): 91.0 %",
+      "Frecuencia respiratoria: 26.0 rpm",
+      "Frecuencia cardíaca: 104.0 lpm",
+      "Tos con flema: refiere presencia del síntoma",
+      "Falta de aire: presente",
+      "Dolor torácico pleurítico: refiere dolor en el pecho al respirar",
+      "Diagnóstico previo de EPOC: sí",
+      "Medicación habitual informada: Tiotropio inhalado"
+    ],
+    "resultado_clasificador": "Estimación de riesgo estadístico (no constituye diagnóstico médico): probabilidad calculada de 0.98 para la clase neumonía, frente a un umbral de corte de 0.13.",
+    "antecedentes": [
+      {
+        "id_nota": "N-0217-13",
+        "fecha": "2025-10-15",
+        "resumen": "Se administró la vacuna antigripal anual, persistiendo sin registro fehaciente la aplicación de la vacuna antineumocócica."
+      },
+      {
+        "id_nota": "N-0217-11",
+        "fecha": "2025-04-22",
+        "resumen": "Radiografía de tórax de control que descartó consolidaciones activas y evidenció signos de hiperinsuflación estables."
+      },
+      {
+        "id_nota": "N-0217-07",
+        "fecha": "2024-02-26",
+        "resumen": "Egreso hospitalario tras internación por neumonía en lóbulo inferior derecho tratada con amoxicilina-clavulánico, recomendándose inmunización antineumocócica."
+      },
+      {
+        "id_nota": "N-0217-06",
+        "fecha": "2024-02-19",
+        "resumen": "Ingreso a internación por cuadro de exacerbación de EPOC y neumonía adquirida en la comunidad con foco en lóbulo inferior derecho."
+      },
+      {
+        "id_nota": "N-0217-02",
+        "fecha": "2021-10-04",
+        "resumen": "Aplicación de vacuna antigripal y diferimiento de la indicación de vacuna antineumocócica para control clínico."
+      }
+    ],
+    "sin_antecedentes_relevantes": false,
+    "informacion_faltante": [
+      "Alergias a medicamentos: el paciente refiere desconocer si las presenta (requiere confirmación e investigación clínica).",
+      "Estado de vacunación antineumocócica: pendiente de verificar antecedentes de dosis aplicadas, sin registro oficial en sistema según notas previas."
+    ]
+  },
+  "C2": {
+    "motivo": "Tos seca y fiebre de 3 días de evolución",
+    "declarado_por_paciente": [
+      "Tos seca de 3 días de evolución",
+      "Fiebre (37.6 °C) de 3 días de evolución",
+      "Saturación de oxígeno: 97.0%",
+      "Frecuencia respiratoria: 18.0 rpm",
+      "Niega expectoración, disnea y dolor pleurítico",
+      "Niega antecedentes de EPOC",
+      "Sin medicación habitual ni alergias medicamentosas conocidas",
+      "Edad: 34 años"
+    ],
+    "resultado_clasificador": "Estimación de riesgo (no diagnóstico): probabilidad 0.01, umbral 0.13, clase: no neumonía",
+    "antecedentes": [],
+    "sin_antecedentes_relevantes": true,
+    "informacion_faltante": [
+      "Frecuencia cardíaca: no se pudo medir"
+    ]
+  },
+  "C3": {
+    "motivo": "Fiebre y tos desde ayer",
+    "declarado_por_paciente": [
+      "Edad: 45 años",
+      "Temperatura corporal: 38.4 °C",
+      "Saturación de oxígeno (SpO₂): 95.0%",
+      "Frecuencia respiratoria: 20.0 respiraciones por minuto",
+      "Frecuencia cardíaca: 96.0 latidos por minuto",
+      "Tos con flema: sí",
+      "Falta de aire: no",
+      "Dolor torácico al respirar: no",
+      "Diagnóstico de EPOC: no",
+      "Medicación habitual: ninguna",
+      "Alergias a medicamentos: ninguna"
+    ],
+    "resultado_clasificador": "Estimación de riesgo (no constituye diagnóstico médico): probabilidad calculada de 0.48, frente a un umbral de corte de 0.13, clasificado en la categoría neumonía.",
+    "antecedentes": [],
+    "sin_antecedentes_relevantes": true,
+    "informacion_faltante": []
+  },
+  "C5": {
+    "motivo": "Fiebre alta, tos con flema y dolor de costado",
+    "declarado_por_paciente": [
+      "Edad: 29 años",
+      "Temperatura: 39.2 °C",
+      "Saturación de oxígeno (SpO₂): 93.0 %",
+      "Frecuencia respiratoria: 24 respiraciones por minuto",
+      "Frecuencia cardíaca: 112 latidos por minuto",
+      "Tos con flema: sí",
+      "Falta de aire: sí",
+      "Dolor en el pecho al respirar: sí",
+      "EPOC diagnosticada: no",
+      "Medicación habitual: Budesonida/formoterol",
+      "Alergias a medicamentos declaradas: ninguna"
+    ],
+    "resultado_clasificador": "Estimación de riesgo (no constituye un diagnóstico): probabilidad de 0.97 para la clase neumonía, con un umbral de 0.13.",
+    "antecedentes": [
+      {
+        "id_nota": "N-0102-04",
+        "fecha": "2023-06-19",
+        "resumen": "Control clínico post neumonía con registro de sospecha de alergia a penicilinas no confirmada por episodio de urticaria leve con amoxicilina."
+      },
+      {
+        "id_nota": "N-0102-03",
+        "fecha": "2023-06-05",
+        "resumen": "Diagnóstico de neumonía adquirida en la comunidad con infiltrado en lóbulo inferior izquierdo, tratada ambulatoriamente con amoxicilina."
+      },
+      {
+        "id_nota": "N-0102-02",
+        "fecha": "2022-07-28",
+        "resumen": "Consulta en guardia por crisis asmática moderada secundaria a infección viral, tratada con salbutamol y corticoide oral."
+      },
+      {
+        "id_nota": "N-0102-01",
+        "fecha": "2019-04-10",
+        "resumen": "Diagnóstico de asma persistente leve desde la infancia con indicación de budesonida/formoterol a demanda."
+      }
+    ],
+    "sin_antecedentes_relevantes": false,
+    "informacion_faltante": [
+      "Alergia a betalactámicos/penicilina: el paciente refiere no tener alergias, pero en la nota N-0102-04 consta urticaria leve con amoxicilina no confirmada.",
+      "Tiempo de evolución de los síntomas actuales: no declarado por el paciente."
+    ]
+  },
+  "C6": {
+    "motivo": "Decaimiento y algo de falta de aire",
+    "declarado_por_paciente": [
+      "Edad: 81 años",
+      "Temperatura axilar: 37.1 °C",
+      "Saturación de oxígeno (SpO₂): 90.0 %",
+      "Frecuencia respiratoria: 25.0 rpm",
+      "Frecuencia cardíaca: 98.0 lpm",
+      "Refiere disnea (falta de aire)",
+      "Niega tos con flema",
+      "Niega dolor torácico pleurítico al respirar",
+      "Sin antecedente de EPOC",
+      "Medicación habitual: furosemida, metformina, enalapril",
+      "Sin alergias medicamentosas conocidas"
+    ],
+    "resultado_clasificador": "Estimación de riesgo (no constituye diagnóstico médico): probabilidad calculada de 0.815, frente a un umbral de corte de 0.13, asignado a la clase neumonía.",
+    "antecedentes": [
+      {
+        "id_nota": "N-0455-05",
+        "fecha": "2025-10-01",
+        "resumen": "Recibió vacunación antineumocócica conjugada 20-valente y vacuna antigripal."
+      },
+      {
+        "id_nota": "N-0455-04",
+        "fecha": "2025-08-18",
+        "resumen": "Internación por cuadro de neumonía con presentación atípica consistente en confusión, decaimiento, desaturación e infiltrado en base derecha."
+      }
+    ],
+    "sin_antecedentes_relevantes": false,
+    "informacion_faltante": []
+  },
+  "C7": {
+    "motivo": "Tos y febrícula",
+    "declarado_por_paciente": [
+      "Edad: 58 años",
+      "Temperatura corporal: 37.9 °C",
+      "Tos productiva (con flema): refiere presencia",
+      "Falta de aire (disnea): no refiere",
+      "Dolor torácico pleurítico: no refiere",
+      "Antecedente de EPOC: niega",
+      "Medicación habitual: Levotiroxina",
+      "Alergias a medicamentos: refiere ninguna"
+    ],
+    "resultado_clasificador": "Probabilidad estimada de 0.36 frente a un umbral de 0.13 para la clase neumonía. Es una estimación estadística de riesgo y no constituye un diagnóstico.",
+    "antecedentes": [
+      {
+        "id_nota": "N-0640-02",
+        "fecha": "2024-07-15",
+        "resumen": "Consulta por tos seca de 10 días tras viaje en avión con auscultación respiratoria normal, catalogada como probable cuadro viral de vía aérea superior."
+      }
+    ],
+    "sin_antecedentes_relevantes": false,
+    "informacion_faltante": [
+      "Saturación de oxígeno (SpO₂): no se informó",
+      "Frecuencia respiratoria: no se pudo medir / paciente desconoce",
+      "Frecuencia cardíaca: no se pudo medir / paciente desconoce"
+    ]
+  }
+}
