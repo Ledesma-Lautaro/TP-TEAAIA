@@ -28,7 +28,9 @@ Reglas estrictas:
 6. No des diagnóstico ni indicación de tratamiento."""
 
 
-RESUMEN_ENTRADA = """Datos declarados por el paciente (ya validados):
+RESUMEN_ENTRADA = """Ficha del paciente (no es un dato declarado; no la incluyas en declarado_por_paciente): edad {edad} años.
+
+Datos declarados por el paciente (ya validados):
 {declarado}
 
 Resultado del clasificador:

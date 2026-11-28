@@ -17,7 +17,7 @@ from preconsulta.agente.herramientas import (
 )
 from preconsulta.agente.llm import descripcion_llm, invocar, usa_plantilla
 from preconsulta.agente.resumen import Resumen, resumen_plantilla, verificar_resumen
-from preconsulta.agente.validacion import BINARIAS, ETIQUETAS, NUMERICAS, validar_dato
+from preconsulta.agente.validacion import BINARIAS, CAMPOS, ETIQUETAS, NUMERICAS, validar_dato
 from preconsulta.ml.explicar import explicar
 
 MAX_INTENTOS_RESUMEN = 2
@@ -91,7 +91,8 @@ def ejecutar_herramientas(estado: Estado):
                 traza.append("Entrevista terminada: todos los campos están registrados o marcados como faltantes.")
         elif nombre in herramientas:
             salida = herramientas[nombre].invoke(args)
-            validacion[salida["campo"]] = salida
+            if salida["estado"] != "invalido" or salida["campo"] in CAMPOS:
+                validacion[salida["campo"]] = salida
             traza.append(f"{nombre}({args.get('campo')}={args.get('valor', args.get('motivo'))!r}) → {salida['estado']}")
         else:
             salida = {"error": f"Herramienta desconocida: {nombre}"}
@@ -131,13 +132,14 @@ def _faltantes(estado):
 
 def redactar_resumen(estado: Estado):
     validacion, antecedentes = estado["validacion"], estado["antecedentes"]
-    declarado = {ETIQUETAS[c]: v["valor"] for c, v in validacion.items() if v["estado"] == "ok"}
+    declarado = {ETIQUETAS[c]: v["valor"] for c, v in validacion.items() if v["estado"] == "ok" and c != "edad"}
     for c in BINARIAS:
         if c in validacion and validacion[c]["estado"] == "ok":
             declarado[ETIQUETAS[c]] = "sí" if validacion[c]["valor"] else "no"
     faltantes = [f"{validacion[c]['etiqueta']}: {validacion[c]['mensaje']}" for c in _faltantes(estado)]
     problemas = estado.get("problemas_verificacion") or []
     entrada = prompts.RESUMEN_ENTRADA.format(
+        edad=validacion.get("edad", {}).get("valor"),
         declarado=json.dumps(declarado, ensure_ascii=False, indent=1),
         prediccion=json.dumps(estado["prediccion"], ensure_ascii=False),
         n_notas=len(antecedentes["notas"]),

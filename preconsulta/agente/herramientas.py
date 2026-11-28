@@ -2,7 +2,7 @@ import json
 
 from langchain_core.tools import tool
 
-from preconsulta.agente.validacion import BINARIAS, NUMERICAS, validar_dato
+from preconsulta.agente.validacion import BINARIAS, CAMPOS, NUMERICAS, resultado, validar_dato
 from preconsulta.config import RUTA_PACIENTES
 from preconsulta.ml.predecir import predecir
 from preconsulta.rag.recuperar import CONSULTA_BASE, recuperar_antecedentes
@@ -22,7 +22,9 @@ def registrar_dato(campo: str, valor: str) -> dict:
 
 @tool(description="Marca un dato como faltante cuando el paciente no lo sabe o no lo puede medir. El médico lo va a ver en el resumen.")
 def marcar_faltante(campo: str, motivo: str) -> dict:
-    return {"campo": campo, "estado": "faltante", "valor": None, "mensaje": motivo}
+    if campo not in CAMPOS:
+        return resultado(campo, "invalido", mensaje=f"Campo desconocido. Campos válidos: {', '.join(CAMPOS)}")
+    return resultado(campo, "faltante", mensaje=motivo)
 
 
 @tool(description="Termina la entrevista. Solo se acepta cuando todos los campos obligatorios están registrados o marcados como faltantes.")

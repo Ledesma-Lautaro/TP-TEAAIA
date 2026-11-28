@@ -25,3 +25,11 @@ def test_validar_dato(campo, valor, estado, esperado):
     r = validar_dato(campo, valor)
     assert r["estado"] == estado
     assert r["valor"] == esperado
+
+
+def test_marcar_faltante_devuelve_el_mismo_formato_que_la_validacion():
+    from preconsulta.agente.herramientas import marcar_faltante
+
+    r = marcar_faltante.invoke({"campo": "fc", "motivo": "No pudo contarse el pulso"})
+    assert r["estado"] == "faltante" and r["etiqueta"] == "Frecuencia cardíaca"
+    assert marcar_faltante.invoke({"campo": "presion", "motivo": "x"})["estado"] == "invalido"
