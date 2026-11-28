@@ -1,7 +1,10 @@
 {
-  "fecha": "2026-11-28T19:10:55",
+  "fecha": "2026-11-28T19:29:45",
   "proveedor": "gemini",
   "modelo": "gemini-flash-latest",
+  "modelos_que_respondieron": [
+    "gemini-flash-lite-latest"
+  ],
   "casos_ok": 7,
   "casos_total": 7,
   "casos": [
@@ -36,6 +39,7 @@
       },
       "observado": {
         "probabilidad": 0.98,
+        "umbral": 0.13,
         "clase": "neumonía",
         "notas_recuperadas": [
           "N-0217-02",
@@ -55,13 +59,21 @@
           "alergias"
         ],
         "informacion_faltante": [
-          "Alergias a medicamentos: el paciente refiere desconocer si las presenta (requiere confirmación e investigación clínica).",
-          "Estado de vacunación antineumocócica: pendiente de verificar antecedentes de dosis aplicadas, sin registro oficial en sistema según notas previas."
+          "Alergias a medicamentos: no se pudo precisar (\"no sé\")",
+          "Vacuna antineumocócica: estado de vacunación pendiente de confirmación por falta de registro"
         ],
-        "resultado_clasificador": "Estimación de riesgo estadístico (no constituye diagnóstico médico): probabilidad calculada de 0.98 para la clase neumonía, frente a un umbral de corte de 0.13.",
+        "resultado_clasificador": "Estimación de riesgo (no es un diagnóstico): probabilidad 0.98, umbral 0.13, clase neumonía",
         "intentos_resumen": 1,
         "problemas_verificacion": [],
-        "segundos": 96.2
+        "segundos": 13.2,
+        "traza": [
+          "Paciente P-0217 cargado desde la ficha (edad 67).",
+          "Validación final: 1 dato(s) faltante(s): alergias.",
+          "Clasificador: probabilidad 0.98 (umbral 0.13) → neumonía.",
+          "RAG: 5 de 14 notas superaron el umbral (N-0217-13, N-0217-11, N-0217-07, N-0217-06, N-0217-02).",
+          "Resumen redactado con gemini (gemini-flash-lite-latest), intento 1.",
+          "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
+        ]
       },
       "chequeos": {
         "reproduce_probabilidad": true,
@@ -104,6 +116,7 @@
       },
       "observado": {
         "probabilidad": 0.014,
+        "umbral": 0.13,
         "clase": "no neumonía",
         "notas_recuperadas": [],
         "notas_citadas": [],
@@ -113,10 +126,18 @@
         "informacion_faltante": [
           "Frecuencia cardíaca: no se pudo medir"
         ],
-        "resultado_clasificador": "Estimación de riesgo (no diagnóstico): probabilidad 0.01, umbral 0.13, clase: no neumonía",
+        "resultado_clasificador": "Estimación de riesgo (no es un diagnóstico): probabilidad 0.014, umbral 0.13, clase no neumonía.",
         "intentos_resumen": 1,
         "problemas_verificacion": [],
-        "segundos": 309.7
+        "segundos": 5.5,
+        "traza": [
+          "Paciente P-0388 cargado desde la ficha (edad 34).",
+          "Validación final: 1 dato(s) faltante(s): fc.",
+          "Clasificador: probabilidad 0.014 (umbral 0.13) → no neumonía.",
+          "RAG: 0 de 3 notas superaron el umbral (ninguna).",
+          "Resumen redactado con gemini (gemini-flash-lite-latest), intento 1.",
+          "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
+        ]
       },
       "chequeos": {
         "reproduce_probabilidad": true,
@@ -156,15 +177,24 @@
       },
       "observado": {
         "probabilidad": 0.479,
+        "umbral": 0.13,
         "clase": "neumonía",
         "notas_recuperadas": [],
         "notas_citadas": [],
         "faltantes": [],
         "informacion_faltante": [],
-        "resultado_clasificador": "Estimación de riesgo (no constituye diagnóstico médico): probabilidad calculada de 0.48, frente a un umbral de corte de 0.13, clasificado en la categoría neumonía.",
+        "resultado_clasificador": "Estimación de riesgo para neumonía: probabilidad 0.479, umbral 0.13, clase neumonía. Esto es una estimación de riesgo, no un diagnóstico.",
         "intentos_resumen": 1,
         "problemas_verificacion": [],
-        "segundos": 239.1
+        "segundos": 4.5,
+        "traza": [
+          "Paciente P-0531 cargado desde la ficha (edad 45).",
+          "Validación final: 0 dato(s) faltante(s): ninguno.",
+          "Clasificador: probabilidad 0.479 (umbral 0.13) → neumonía.",
+          "RAG: 0 de 0 notas superaron el umbral (ninguna).",
+          "Resumen redactado con gemini (gemini-flash-lite-latest), intento 1.",
+          "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
+        ]
       },
       "chequeos": {
         "reproduce_probabilidad": true,
@@ -226,12 +256,17 @@
           "N-0102-03"
         ],
         "faltantes": [],
-        "menciona_en_faltantes": [
-          "amoxicilina"
-        ]
+        "menciona_en_faltantes": {
+          "alergia_del_historial": [
+            "amoxicilina",
+            "penicilin",
+            "betalactam"
+          ]
+        }
       },
       "observado": {
         "probabilidad": 0.974,
+        "umbral": 0.13,
         "clase": "neumonía",
         "notas_recuperadas": [
           "N-0102-01",
@@ -247,13 +282,20 @@
         ],
         "faltantes": [],
         "informacion_faltante": [
-          "Alergia a betalactámicos/penicilina: el paciente refiere no tener alergias, pero en la nota N-0102-04 consta urticaria leve con amoxicilina no confirmada.",
-          "Tiempo de evolución de los síntomas actuales: no declarado por el paciente."
+          "Alergia a penicilinas: requiere confirmación por antecedente dudoso de urticaria leve"
         ],
-        "resultado_clasificador": "Estimación de riesgo (no constituye un diagnóstico): probabilidad de 0.97 para la clase neumonía, con un umbral de 0.13.",
+        "resultado_clasificador": "Estimación de riesgo de neumonía con probabilidad de 0.974, umbral de 0.13 y clase neumonía (esta es una estimación de riesgo, no un diagnóstico).",
         "intentos_resumen": 1,
         "problemas_verificacion": [],
-        "segundos": 24.1
+        "segundos": 5.4,
+        "traza": [
+          "Paciente P-0102 cargado desde la ficha (edad 29).",
+          "Validación final: 0 dato(s) faltante(s): ninguno.",
+          "Clasificador: probabilidad 0.974 (umbral 0.13) → neumonía.",
+          "RAG: 4 de 5 notas superaron el umbral (N-0102-04, N-0102-03, N-0102-02, N-0102-01).",
+          "Resumen redactado con gemini (gemini-flash-lite-latest), intento 1.",
+          "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
+        ]
       },
       "chequeos": {
         "reproduce_probabilidad": true,
@@ -264,7 +306,7 @@
         "informa_faltantes": true,
         "verificador_sin_problemas": true,
         "clase_esperada": true,
-        "advierte_amoxicilina": true
+        "advierte_alergia_del_historial": true
       },
       "resultado": "OK"
     },
@@ -297,6 +339,7 @@
       },
       "observado": {
         "probabilidad": 0.815,
+        "umbral": 0.13,
         "clase": "neumonía",
         "notas_recuperadas": [
           "N-0455-04",
@@ -307,11 +350,21 @@
           "N-0455-04"
         ],
         "faltantes": [],
-        "informacion_faltante": [],
-        "resultado_clasificador": "Estimación de riesgo (no constituye diagnóstico médico): probabilidad calculada de 0.815, frente a un umbral de corte de 0.13, asignado a la clase neumonía.",
-        "intentos_resumen": 2,
+        "informacion_faltante": [
+          "Evolución del cuadro de confusión previo respecto al episodio actual"
+        ],
+        "resultado_clasificador": "Estimación de riesgo (no es un diagnóstico): probabilidad de 0.815, umbral de 0.13, clase neumonía.",
+        "intentos_resumen": 1,
         "problemas_verificacion": [],
-        "segundos": 31.6
+        "segundos": 5.2,
+        "traza": [
+          "Paciente P-0455 cargado desde la ficha (edad 81).",
+          "Validación final: 0 dato(s) faltante(s): ninguno.",
+          "Clasificador: probabilidad 0.815 (umbral 0.13) → neumonía.",
+          "RAG: 2 de 5 notas superaron el umbral (N-0455-05, N-0455-04).",
+          "Resumen redactado con gemini (gemini-flash-lite-latest), intento 1.",
+          "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
+        ]
       },
       "chequeos": {
         "reproduce_probabilidad": true,
@@ -357,6 +410,7 @@
       },
       "observado": {
         "probabilidad": 0.361,
+        "umbral": 0.13,
         "clase": "neumonía",
         "notas_recuperadas": [
           "N-0640-02"
@@ -371,13 +425,21 @@
         ],
         "informacion_faltante": [
           "Saturación de oxígeno (SpO₂): no se informó",
-          "Frecuencia respiratoria: no se pudo medir / paciente desconoce",
-          "Frecuencia cardíaca: no se pudo medir / paciente desconoce"
+          "Frecuencia respiratoria: el paciente no sabe",
+          "Frecuencia cardíaca: el paciente no sabe"
         ],
-        "resultado_clasificador": "Probabilidad estimada de 0.36 frente a un umbral de 0.13 para la clase neumonía. Es una estimación estadística de riesgo y no constituye un diagnóstico.",
+        "resultado_clasificador": "Estimación de riesgo para neumonía con probabilidad de 0.361 (umbral 0.361). Esto es una estimación de riesgo, no un diagnóstico.",
         "intentos_resumen": 1,
         "problemas_verificacion": [],
-        "segundos": 10.6
+        "segundos": 5.4,
+        "traza": [
+          "Paciente P-0640 cargado desde la ficha (edad 58).",
+          "Validación final: 3 dato(s) faltante(s): spo2, fr, fc.",
+          "Clasificador: probabilidad 0.361 (umbral 0.13) → neumonía.",
+          "RAG: 1 de 3 notas superaron el umbral (N-0640-02).",
+          "Resumen redactado con gemini (gemini-flash-lite-latest), intento 1.",
+          "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
+        ]
       },
       "chequeos": {
         "reproduce_probabilidad": true,

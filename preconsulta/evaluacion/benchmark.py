@@ -48,11 +48,12 @@ def chequear_flujo(caso, grafo):
     }
     if "clase" in esperado:
         chequeos["clase_esperada"] = prediccion["clase"] == esperado["clase"]
-    for palabra in esperado.get("menciona_en_faltantes", []):
-        chequeos[f"advierte_{palabra}"] = _norm(palabra) in texto_faltante
+    for nombre, alternativas in esperado.get("menciona_en_faltantes", {}).items():
+        chequeos[f"advierte_{nombre}"] = any(_norm(a) in texto_faltante for a in alternativas)
 
     observado = {
         "probabilidad": prediccion["probabilidad"],
+        "umbral": prediccion["umbral"],
         "clase": prediccion["clase"],
         "notas_recuperadas": sorted(recuperadas),
         "notas_citadas": citadas,
@@ -90,8 +91,9 @@ def correr():
         print(f"{caso['id']} {caso['nombre']:52s} {filas[-1]['resultado']}" + (f"  ({', '.join(fallas)})" if fallas else ""))
 
     total = sum(f["resultado"] == "OK" for f in filas)
+    usados = sorted({x.split("(")[1].split(")")[0] for e in estados.values() for x in e["traza"] if x.startswith("Resumen redactado")})
     salida = {"fecha": datetime.now().isoformat(timespec="seconds"), "proveedor": proveedor, "modelo": modelo,
-              "casos_ok": total, "casos_total": len(filas), "casos": filas}
+              "modelos_que_respondieron": usados, "casos_ok": total, "casos_total": len(filas), "casos": filas}
     DIR_RESULTADOS.mkdir(exist_ok=True)
     ruta = DIR_RESULTADOS / f"benchmark_{proveedor}.json"
     ruta.write_text(json.dumps(salida, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -107,6 +109,8 @@ def escribir_tabla(salida, ruta):
         f"# Benchmark · {salida['proveedor']} ({salida['modelo']})",
         "",
         f"Fecha: {salida['fecha']} · Resultado: **{salida['casos_ok']}/{salida['casos_total']} casos OK**",
+        "",
+        f"Modelos que redactaron los resúmenes: {', '.join(salida.get('modelos_que_respondieron', [])) or '-'}",
         "",
         "| Caso | Entrada | Esperado | Observado | Resultado |",
         "|---|---|---|---|---|",

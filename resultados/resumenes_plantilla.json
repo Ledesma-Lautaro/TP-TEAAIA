@@ -10,8 +10,7 @@
       "Falta de aire: sí",
       "Dolor en el pecho al respirar: sí",
       "EPOC diagnosticada: sí",
-      "Medicación habitual: Tiotropio inhalado",
-      "Edad: 67.0"
+      "Medicación habitual: Tiotropio inhalado"
     ],
     "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.98, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
     "antecedentes": [
@@ -57,8 +56,7 @@
       "Dolor en el pecho al respirar: no",
       "EPOC diagnosticada: no",
       "Medicación habitual: Ninguna",
-      "Alergias a medicamentos: Ninguna",
-      "Edad: 34.0"
+      "Alergias a medicamentos: Ninguna"
     ],
     "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.01, por debajo del umbral 0.13 (clase: no neumonía). Es una estimación de riesgo, no un diagnóstico.",
     "antecedentes": [],
@@ -79,8 +77,7 @@
       "Dolor en el pecho al respirar: no",
       "EPOC diagnosticada: no",
       "Medicación habitual: Ninguna",
-      "Alergias a medicamentos: Ninguna",
-      "Edad: 45.0"
+      "Alergias a medicamentos: Ninguna"
     ],
     "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.48, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
     "antecedentes": [],
@@ -99,8 +96,7 @@
       "Dolor en el pecho al respirar: sí",
       "EPOC diagnosticada: no",
       "Medicación habitual: Budesonida/formoterol",
-      "Alergias a medicamentos: Ninguna",
-      "Edad: 29.0"
+      "Alergias a medicamentos: Ninguna"
     ],
     "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.97, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
     "antecedentes": [
@@ -140,8 +136,7 @@
       "Dolor en el pecho al respirar: no",
       "EPOC diagnosticada: no",
       "Medicación habitual: Furosemida, metformina, enalapril",
-      "Alergias a medicamentos: Ninguna",
-      "Edad: 81.0"
+      "Alergias a medicamentos: Ninguna"
     ],
     "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.81, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
     "antecedentes": [
@@ -168,8 +163,7 @@
       "Dolor en el pecho al respirar: no",
       "EPOC diagnosticada: no",
       "Medicación habitual: Levotiroxina",
-      "Alergias a medicamentos: Ninguna",
-      "Edad: 58.0"
+      "Alergias a medicamentos: Ninguna"
     ],
     "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.36, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
     "antecedentes": [

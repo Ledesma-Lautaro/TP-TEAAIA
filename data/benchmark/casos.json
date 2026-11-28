@@ -38,7 +38,7 @@
     "tipo": "flujo",
     "id_paciente": "P-0102",
     "datos": {"motivo": "Fiebre alta, tos con flema y dolor de costado", "temp": "39.2", "spo2": "93", "fr": "24", "fc": "112", "tos_prod": "sí", "disnea": "sí", "pleur": "sí", "epoc": "no", "medicacion": "Budesonida/formoterol", "alergias": "Ninguna"},
-    "esperado": {"clase": "neumonía", "sin_antecedentes": false, "notas_obligatorias": ["N-0102-03"], "faltantes": [], "menciona_en_faltantes": ["amoxicilina"]}
+    "esperado": {"clase": "neumonía", "sin_antecedentes": false, "notas_obligatorias": ["N-0102-03"], "faltantes": [], "menciona_en_faltantes": {"alergia_del_historial": ["amoxicilina", "penicilin", "betalactam"]}}
   },
   {
     "id": "C6",

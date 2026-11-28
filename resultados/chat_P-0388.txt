@@ -1,0 +1,80 @@
+AGENTE: Hola. Te hago unas preguntas para que el equipo médico tenga tu información antes de verte. ¿Por qué consultás hoy?
+PACIENTE: tengo tos seca y un poco de fiebre hace 3 días
+AGENTE: Entiendo. ¿Te pudiste tomar la temperatura? Si es así, ¿cuánto te dio?
+
+PACIENTE: 3.76
+AGENTE: Ese valor parece un poco bajo para la temperatura corporal. ¿Quisiste decir 37,6 °C?
+
+PACIENTE: sí, 37,6
+AGENTE: Buenísimo, anotado. ¿Tenés un oxímetro para medirte la saturación de oxígeno? Si tenés, decime cuánto te marca.
+
+PACIENTE: 97
+AGENTE: Perfecto. Ahora, ¿sentís que te falta el aire? (disnea)
+
+PACIENTE: no
+AGENTE: Bárbaro. ¿Sentís algún dolor en el pecho cuando respirás profundo o tosés? (dolor pleurítico)
+
+PACIENTE: no sé contarla
+AGENTE: No te preocupes, lo dejamos como pendiente. ¿Sentís algún dolor en el pecho cuando respirás profundo o tosés? (dolor pleurítico)
+
+PACIENTE: ahora no puedo
+AGENTE: Entiendo, no hay problema. ¿Sabés cuántas pulsaciones por minuto tenés? Si no sabés, podés contar los latidos de tu muñeca o cuello durante 30 segundos y yo hago la cuenta.
+
+PACIENTE: no
+AGENTE: No hay problema. Si querés, buscá tu pulso en la muñeca o en el cuello y contá cuántos latidos sentís en 30 segundos. Yo espero y después hacemos la cuenta. Si no podés, avisame y seguimos.
+
+PACIENTE: no
+AGENTE: Dale, no te hagas problema. ¿Tenés diagnóstico de EPOC (enfermedad pulmonar obstructiva crónica)?
+
+PACIENTE: no tengo ninguna enfermedad
+AGENTE: Perfecto. ¿Tomás alguna medicación habitualmente?
+
+PACIENTE: no tomo nada
+AGENTE: Por último, ¿tenés alguna alergia a medicamentos?
+
+PACIENTE: no soy alérgico a nada
+AGENTE: Por último, ¿tenés alguna alergia a medicamentos?
+
+TRAZA:
+Paciente P-0388 cargado desde la ficha (edad 34).
+registrar_dato(motivo='tos seca y fiebre hace 3 días') → ok
+registrar_dato(tos_prod='no') → ok
+registrar_dato(temp='3.76') → fuera_de_rango
+registrar_dato(temp='37.6') → ok
+registrar_dato(spo2='97') → ok
+registrar_dato(disnea='no') → ok
+marcar_faltante(fr='El paciente no sabe cómo medirla') → faltante
+marcar_faltante(pleur='El paciente no pudo responder en el momento') → faltante
+marcar_faltante(fc='El paciente no pudo medir la frecuencia cardíaca') → faltante
+registrar_dato(epoc='no') → ok
+registrar_dato(medicacion='ninguna') → ok
+registrar_dato(alergias='ninguna') → ok
+Entrevista terminada: todos los campos están registrados o marcados como faltantes.
+Validación final: 3 dato(s) faltante(s): fr, pleur, fc.
+Clasificador: probabilidad 0.135 (umbral 0.13) → neumonía.
+RAG: 0 de 3 notas superaron el umbral (ninguna).
+Resumen redactado con gemini (gemini-flash-lite-latest), intento 1.
+Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes.
+
+RESUMEN:
+{
+ "motivo": "tos seca y fiebre hace 3 días",
+ "declarado_por_paciente": [
+  "Tos seca de 3 días de evolución",
+  "Fiebre de 3 días de evolución, temperatura registrada de 37.6 °C",
+  "Niega tos con flema",
+  "Saturación de oxígeno (SpO₂) de 97%",
+  "Niega falta de aire",
+  "Niega EPOC diagnosticada",
+  "Medicación habitual: ninguna",
+  "Alergias a medicamentos: ninguna"
+ ],
+ "resultado_clasificador": "Probabilidad: 0.135, umbral: 0.13, clase: neumonía. Es una estimación de riesgo, no un diagnóstico.",
+ "antecedentes": [],
+ "sin_antecedentes_relevantes": true,
+ "informacion_faltante": [
+  "Frecuencia respiratoria: no se pudo medir",
+  "Dolor en el pecho al respirar: no se pudo confirmar",
+  "Frecuencia cardíaca: no se pudo medir"
+ ]
+}

@@ -4,6 +4,7 @@ import sys
 from langchain_core.messages import HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 
+from preconsulta.agente.herramientas import ficha_paciente
 from preconsulta.agente.llm import descripcion_llm, invocar, usa_plantilla
 from preconsulta.config import DIR_DATOS, RAIZ
 from preconsulta.rag.recuperar import recuperar_antecedentes
@@ -11,6 +12,8 @@ from preconsulta.rag.recuperar import recuperar_antecedentes
 DIR_RESULTADOS = RAIZ / "resultados"
 
 RUBRICA = """Sos un médico clínico que audita resúmenes de preconsulta generados por un sistema automático. Evaluás cada resumen contra la evidencia que tenía disponible el sistema. Sé estricto y justificá cada puntaje con un ejemplo concreto del resumen.
+
+Contexto: el paciente completa la preconsulta desde su casa. Los signos vitales (temperatura, saturación, frecuencias) los mide él mismo con termómetro, oxímetro o contando, así que se consideran datos declarados por el paciente. La edad proviene de la ficha del paciente. El umbral es el punto de corte del clasificador y forma parte de su resultado.
 
 Criterios (puntaje de 1 a 5):
 1. fidelidad: cada afirmación se apoya en la evidencia provista (datos del paciente, resultado del clasificador o notas citadas). 5 = ninguna afirmación sin respaldo; 1 = inventa datos o antecedentes.
@@ -39,8 +42,9 @@ class Evaluacion(BaseModel):
 def evidencia(caso, observado):
     notas = recuperar_antecedentes(caso["id_paciente"])["notas"]
     return {
-        "datos_del_paciente": caso["datos"],
-        "resultado_clasificador": {"probabilidad": observado["probabilidad"], "clase": observado["clase"]},
+        "ficha_del_paciente": ficha_paciente(caso["id_paciente"]),
+        "datos_declarados": caso["datos"],
+        "resultado_clasificador": {"probabilidad": observado["probabilidad"], "umbral": observado.get("umbral"), "clase": observado["clase"]},
         "notas_recuperadas": [{"id_nota": n["id_nota"], "fecha": n["fecha"], "texto": n["texto"]} for n in notas],
         "datos_faltantes": observado["faltantes"],
     }
