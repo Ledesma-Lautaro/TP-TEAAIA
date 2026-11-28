@@ -1,0 +1,36 @@
+[
+  {"id_nota": "N-0217-01", "id_paciente": "P-0217", "fecha": "2021-03-15", "tipo": "Consulta clínica", "texto": "Paciente de 62 años, tabaquista de 40 paquetes/año. Espirometría compatible con EPOC moderada (VEF1 58 %). Se indica tiotropio inhalado y cesación tabáquica."},
+  {"id_nota": "N-0217-02", "id_paciente": "P-0217", "fecha": "2021-10-04", "tipo": "Vacunación", "texto": "Se aplica vacuna antigripal anual. Se ofrece vacuna antineumocócica; la paciente prefiere consultarlo en el próximo control."},
+  {"id_nota": "N-0217-03", "id_paciente": "P-0217", "fecha": "2022-06-20", "tipo": "Guardia", "texto": "Consulta por esguince de tobillo derecho tras caída en la vereda. Radiografía sin fractura. Reposo, hielo y antiinflamatorios."},
+  {"id_nota": "N-0217-04", "id_paciente": "P-0217", "fecha": "2023-01-11", "tipo": "Consulta clínica", "texto": "Control de EPOC. Refiere disnea al subir dos pisos. Dejó de fumar hace 8 meses. Saturación en reposo 94 %. Sin cambios en la medicación."},
+  {"id_nota": "N-0217-05", "id_paciente": "P-0217", "fecha": "2023-08-02", "tipo": "Laboratorio", "texto": "Hemograma, glucemia y función renal dentro de valores normales. Colesterol LDL 142 mg/dl, se indican medidas higiénico-dietéticas."},
+  {"id_nota": "N-0217-06", "id_paciente": "P-0217", "fecha": "2024-02-19", "tipo": "Guardia", "texto": "Exacerbación de EPOC con aumento de tos y expectoración purulenta de 4 días. Saturación 90 %. Radiografía de tórax: consolidación en lóbulo inferior derecho. Diagnóstico: neumonía adquirida en la comunidad. Se interna."},
+  {"id_nota": "N-0217-07", "id_paciente": "P-0217", "fecha": "2024-02-26", "tipo": "Epicrisis", "texto": "Alta tras 7 días de internación por neumonía de lóbulo inferior derecho. Tratada con amoxicilina-clavulánico. Buena evolución. Se recomienda vacuna antineumocócica y control radiológico en 6 semanas."},
+  {"id_nota": "N-0217-08", "id_paciente": "P-0217", "fecha": "2024-04-08", "tipo": "Imágenes", "texto": "Radiografía de tórax de control: resolución completa de la consolidación del lóbulo inferior derecho. Signos de hiperinsuflación compatibles con EPOC."},
+  {"id_nota": "N-0217-09", "id_paciente": "P-0217", "fecha": "2024-09-30", "tipo": "Oftalmología", "texto": "Control oftalmológico de rutina. Presbicia. Se actualiza receta de anteojos. Fondo de ojo normal."},
+  {"id_nota": "N-0217-10", "id_paciente": "P-0217", "fecha": "2025-01-14", "tipo": "Consulta clínica", "texto": "Control anual. EPOC estable, sin nuevas exacerbaciones. Sigue sin fumar. Se vuelve a indicar vacuna antineumocócica; no consta que se la haya aplicado."},
+  {"id_nota": "N-0217-11", "id_paciente": "P-0217", "fecha": "2025-04-22", "tipo": "Imágenes", "texto": "Radiografía de tórax por tos persistente de 3 semanas: sin infiltrados ni consolidaciones. Hiperinsuflación sin cambios respecto de 2024."},
+  {"id_nota": "N-0217-12", "id_paciente": "P-0217", "fecha": "2025-07-03", "tipo": "Dermatología", "texto": "Consulta por lesión pigmentada en espalda. Dermatoscopía benigna. Control en un año."},
+  {"id_nota": "N-0217-13", "id_paciente": "P-0217", "fecha": "2025-10-15", "tipo": "Vacunación", "texto": "Se aplica vacuna antigripal anual. La paciente no recuerda si recibió la antineumocócica; no hay registro en el sistema."},
+  {"id_nota": "N-0217-14", "id_paciente": "P-0217", "fecha": "2026-03-09", "tipo": "Consulta clínica", "texto": "Control de presión arterial: 128/82 mmHg. Sin síntomas respiratorios nuevos. Continúa con tiotropio."},
+
+  {"id_nota": "N-0388-01", "id_paciente": "P-0388", "fecha": "2023-05-17", "tipo": "Guardia", "texto": "Corte en la mano izquierda con cuchillo de cocina. Sutura con 4 puntos. Refuerzo de vacuna antitetánica."},
+  {"id_nota": "N-0388-02", "id_paciente": "P-0388", "fecha": "2024-11-02", "tipo": "Medicina laboral", "texto": "Examen preocupacional. Apto sin restricciones. Presión arterial 118/76 mmHg. No fuma."},
+  {"id_nota": "N-0388-03", "id_paciente": "P-0388", "fecha": "2025-08-21", "tipo": "Traumatología", "texto": "Dolor lumbar mecánico tras levantar peso en el gimnasio. Examen neurológico normal. Kinesiología y analgésicos."},
+
+  {"id_nota": "N-0102-01", "id_paciente": "P-0102", "fecha": "2019-04-10", "tipo": "Neumonología", "texto": "Asma persistente leve desde la infancia. Prick test positivo para ácaros. Se indica budesonida/formoterol a demanda."},
+  {"id_nota": "N-0102-02", "id_paciente": "P-0102", "fecha": "2022-07-28", "tipo": "Guardia", "texto": "Crisis asmática moderada desencadenada por cuadro viral. Sibilancias difusas, saturación 93 %. Responde a salbutamol nebulizado y corticoide oral."},
+  {"id_nota": "N-0102-03", "id_paciente": "P-0102", "fecha": "2023-06-05", "tipo": "Guardia", "texto": "Fiebre de 39 °C, tos productiva y dolor pleurítico izquierdo. Radiografía: infiltrado en lóbulo inferior izquierdo. Neumonía adquirida en la comunidad, tratamiento ambulatorio con amoxicilina."},
+  {"id_nota": "N-0102-04", "id_paciente": "P-0102", "fecha": "2023-06-19", "tipo": "Consulta clínica", "texto": "Control post neumonía: afebril, buena mecánica ventilatoria. Alergia documentada a penicilinas no confirmada: presentó urticaria leve con amoxicilina al quinto día."},
+  {"id_nota": "N-0102-05", "id_paciente": "P-0102", "fecha": "2025-09-12", "tipo": "Ginecología", "texto": "Control ginecológico anual. Papanicolaou normal. Sin hallazgos."},
+
+  {"id_nota": "N-0455-01", "id_paciente": "P-0455", "fecha": "2020-02-03", "tipo": "Cardiología", "texto": "Insuficiencia cardíaca con fracción de eyección reducida (35 %). Se ajusta furosemida y enalapril. Restricción de sodio."},
+  {"id_nota": "N-0455-02", "id_paciente": "P-0455", "fecha": "2022-12-14", "tipo": "Epicrisis", "texto": "Internación por insuficiencia cardíaca descompensada con edema agudo de pulmón. Radiografía con redistribución de flujo y derrame pleural bilateral, sin consolidación. Alta a los 5 días."},
+  {"id_nota": "N-0455-03", "id_paciente": "P-0455", "fecha": "2024-05-07", "tipo": "Laboratorio", "texto": "HbA1c 7,4 %. Creatinina 1,3 mg/dl. Se mantiene metformina con control de función renal."},
+  {"id_nota": "N-0455-04", "id_paciente": "P-0455", "fecha": "2025-08-18", "tipo": "Guardia", "texto": "Confusión y decaimiento de 2 días, sin fiebre. Saturación 91 %, frecuencia respiratoria 24. Radiografía: infiltrado en base derecha. Neumonía en paciente añoso con presentación atípica. Se interna."},
+  {"id_nota": "N-0455-05", "id_paciente": "P-0455", "fecha": "2025-10-01", "tipo": "Vacunación", "texto": "Se aplica vacuna antineumocócica conjugada 20-valente y antigripal."},
+
+  {"id_nota": "N-0640-01", "id_paciente": "P-0640", "fecha": "2022-03-22", "tipo": "Endocrinología", "texto": "Hipotiroidismo primario. TSH 6,8. Se inicia levotiroxina 50 mcg."},
+  {"id_nota": "N-0640-02", "id_paciente": "P-0640", "fecha": "2024-07-15", "tipo": "Consulta clínica", "texto": "Tos seca de 10 días tras viaje en avión, sin fiebre. Auscultación normal. Probable cuadro viral de vía aérea superior. No se solicita radiografía."},
+  {"id_nota": "N-0640-03", "id_paciente": "P-0640", "fecha": "2025-11-03", "tipo": "Laboratorio", "texto": "TSH 2,1 con levotiroxina 75 mcg. Hemograma normal."}
+]

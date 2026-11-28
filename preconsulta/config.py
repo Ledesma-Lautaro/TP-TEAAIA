@@ -23,3 +23,11 @@ VARIABLES = {
 }
 FEATURES = list(VARIABLES)
 OBJETIVO = "neumonia"
+
+RUTA_PACIENTES = DIR_DATOS / "pacientes.json"
+RUTA_NOTAS = DIR_DATOS / "notas_clinicas.json"
+DIR_CHROMA = RAIZ / "chroma_db"
+COLECCION_NOTAS = "notas_clinicas"
+MODELO_EMBEDDINGS = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
+K_RAG = 5
+UMBRAL_RAG = 0.45

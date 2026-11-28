@@ -1,0 +1,8 @@
+[
+  {"id_paciente": "P-0217", "nombre": "Paciente simulada A", "edad": 67, "sexo": "F", "cronicas": ["EPOC"], "medicacion": ["Tiotropio inhalado"]},
+  {"id_paciente": "P-0388", "nombre": "Paciente simulado B", "edad": 34, "sexo": "M", "cronicas": [], "medicacion": []},
+  {"id_paciente": "P-0102", "nombre": "Paciente simulada C", "edad": 29, "sexo": "F", "cronicas": ["Asma"], "medicacion": ["Budesonida/formoterol inhalado"]},
+  {"id_paciente": "P-0455", "nombre": "Paciente simulado D", "edad": 81, "sexo": "M", "cronicas": ["Insuficiencia cardíaca", "Diabetes tipo 2"], "medicacion": ["Furosemida", "Metformina", "Enalapril"]},
+  {"id_paciente": "P-0531", "nombre": "Paciente simulado E", "edad": 45, "sexo": "M", "cronicas": [], "medicacion": []},
+  {"id_paciente": "P-0640", "nombre": "Paciente simulada F", "edad": 58, "sexo": "F", "cronicas": ["Hipotiroidismo"], "medicacion": ["Levotiroxina"]}
+]
