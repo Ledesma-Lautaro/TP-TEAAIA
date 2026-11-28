@@ -15,9 +15,10 @@ from preconsulta.agente.herramientas import (
     clasificar_neumonia,
     ficha_paciente,
 )
-from preconsulta.agente.llm import crear_llm
-from preconsulta.agente.resumen import Resumen, verificar_resumen
+from preconsulta.agente.llm import descripcion_llm, invocar, usa_plantilla
+from preconsulta.agente.resumen import Resumen, resumen_plantilla, verificar_resumen
 from preconsulta.agente.validacion import BINARIAS, ETIQUETAS, NUMERICAS, validar_dato
+from preconsulta.ml.explicar import explicar
 
 MAX_INTENTOS_RESUMEN = 2
 
@@ -32,6 +33,7 @@ class Estado(TypedDict, total=False):
     validacion: Annotated[dict, _unir]
     entrevista_terminada: bool
     prediccion: dict
+    explicacion: dict
     antecedentes: dict
     resumen: dict
     problemas_verificacion: list
@@ -66,8 +68,7 @@ def entrevista(estado: Estado):
         completos=json.dumps(completos, ensure_ascii=False),
         pendientes=", ".join(f"{c} ({ETIQUETAS[c]})" for c in _pendientes(validacion)) or "ninguno",
     )
-    llm = crear_llm().bind_tools(HERRAMIENTAS_ENTREVISTA)
-    respuesta = llm.invoke([SystemMessage(sistema)] + estado.get("messages", []))
+    respuesta, _ = invocar(lambda llm: llm.bind_tools(HERRAMIENTAS_ENTREVISTA), [SystemMessage(sistema)] + estado.get("messages", []))
     return {"messages": [respuesta]}
 
 
@@ -113,7 +114,8 @@ def validar(estado: Estado):
 def clasificar(estado: Estado):
     datos = {c: v["valor"] for c, v in estado["validacion"].items() if v["estado"] == "ok"}
     prediccion = clasificar_neumonia.invoke({"datos": datos})
-    return {"prediccion": prediccion, "traza": [f"Clasificador: probabilidad {prediccion['probabilidad']} (umbral {prediccion['umbral']}) → {prediccion['clase']}."]}
+    explicacion = explicar({c: datos.get(c) for c in NUMERICAS + BINARIAS})
+    return {"prediccion": prediccion, "explicacion": explicacion, "traza": [f"Clasificador: probabilidad {prediccion['probabilidad']} (umbral {prediccion['umbral']}) → {prediccion['clase']}."]}
 
 
 def recuperar(estado: Estado):
@@ -145,10 +147,14 @@ def redactar_resumen(estado: Estado):
         faltantes="\n".join(f"- {f}" for f in faltantes) or "(ninguno)",
         correcciones=prompts.CORRECCIONES.format(problemas="\n".join(f"- {p}" for p in problemas)) if problemas else "",
     )
-    llm = crear_llm().with_structured_output(Resumen)
-    resumen = llm.invoke([SystemMessage(prompts.RESUMEN), HumanMessage(entrada)])
     intentos = estado.get("intentos_resumen", 0) + 1
-    return {"resumen": resumen.model_dump(), "intentos_resumen": intentos, "traza": [f"Resumen redactado (intento {intentos})."]}
+    proveedor, modelo = descripcion_llm()
+    if usa_plantilla():
+        motivo = validacion.get("motivo", {}).get("valor")
+        resumen = resumen_plantilla(declarado, motivo, estado["prediccion"], antecedentes, faltantes)
+    else:
+        resumen, modelo = invocar(lambda llm: llm.with_structured_output(Resumen), [SystemMessage(prompts.RESUMEN), HumanMessage(entrada)])
+    return {"resumen": resumen.model_dump(), "intentos_resumen": intentos, "traza": [f"Resumen redactado con {proveedor} ({modelo}), intento {intentos}."]}
 
 
 def verificar(estado: Estado):

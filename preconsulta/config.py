@@ -33,4 +33,4 @@ K_RAG = 5
 UMBRAL_RAG = 0.45
 
 LLM_PROVEEDOR_POR_DEFECTO = "gemini"
-LLM_MODELO_POR_DEFECTO = {"gemini": "gemini-2.5-flash", "groq": "llama-3.3-70b-versatile"}
+LLM_MODELO_POR_DEFECTO = {"gemini": "gemini-flash-latest", "groq": "llama-3.3-70b-versatile", "plantilla": "resumen por plantilla, sin LLM"}

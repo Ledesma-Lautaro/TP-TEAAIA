@@ -18,6 +18,23 @@ class Resumen(BaseModel):
     informacion_faltante: list[str] = Field(description="Datos que faltan o que el médico debería confirmar")
 
 
+def resumen_plantilla(declarado: dict, motivo: str, prediccion: dict, antecedentes: dict, faltantes: list[str]) -> Resumen:
+    p = prediccion["probabilidad"]
+    posicion = "por encima" if p >= prediccion["umbral"] else "por debajo"
+    notas = antecedentes["notas"]
+    return Resumen(
+        motivo=motivo or "No informado",
+        declarado_por_paciente=[f"{k}: {v}" for k, v in declarado.items() if k != "Motivo de consulta"],
+        resultado_clasificador=(
+            f"El clasificador estima una probabilidad de neumonía de {p:.2f}, {posicion} del umbral "
+            f"{prediccion['umbral']:.2f} (clase: {prediccion['clase']}). Es una estimación de riesgo, no un diagnóstico."
+        ),
+        antecedentes=[Antecedente(id_nota=n["id_nota"], fecha=n["fecha"], resumen=n["texto"]) for n in notas],
+        sin_antecedentes_relevantes=not notas,
+        informacion_faltante=list(faltantes),
+    )
+
+
 PALABRAS_CLAVE = {
     "temp": ["temperatura", "fiebre"],
     "spo2": ["satur", "spo2", "oxigeno"],

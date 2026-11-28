@@ -134,6 +134,13 @@ with tab_medico:
             st.markdown(f"- {item}")
         st.markdown(f"#### {etiqueta('Clasificador')} Resultado del modelo", unsafe_allow_html=True)
         st.markdown(resumen["resultado_clasificador"])
+        if resultado.get("explicacion"):
+            with st.expander("¿Qué variables pesaron más en esta predicción?"):
+                e = resultado["explicacion"]
+                st.caption(f"Partiendo del riesgo promedio ({e['probabilidad_base']:.2f}), cada variable sube o baja la estimación. Valores en log-odds (contribuciones SHAP de XGBoost).")
+                st.bar_chart({a["etiqueta"]: a["aporte_logodds"] for a in e["todos"] if a["aporte_logodds"] != 0}, horizontal=True)
+                for a in e["principales"]:
+                    st.markdown(f"- **{a['etiqueta']}** = {a['valor'] if a['valor'] is not None else 'faltante'}: {a['efecto']} ({a['aporte_logodds']:+.2f})")
         st.markdown(f"#### {etiqueta('Historial')} Antecedentes", unsafe_allow_html=True)
         if resumen["sin_antecedentes_relevantes"] or not resumen["antecedentes"]:
             st.markdown("_No se encontraron antecedentes relevantes en el historial._")
@@ -159,13 +166,13 @@ with tab_traza:
             st.markdown(f"- {paso}")
         st.markdown("#### Validación de datos")
         st.dataframe([{"Dato": v["etiqueta"], "Estado": v["estado"], "Valor": v["valor"], "Nota": v["mensaje"]} for v in resultado["validacion"].values()],
-                     hide_index=True, use_container_width=True)
+                     hide_index=True, width="stretch")
         if resultado.get("antecedentes"):
             a = resultado["antecedentes"]
             st.markdown(f"#### Recuperación (umbral {a['umbral']}, {a['notas_indexadas_del_paciente']} notas del paciente)")
             filas = [{"Nota": n["id_nota"], "Fecha": n["fecha"], "Similitud": n["similitud"], "Usada": "sí"} for n in a["notas"]]
             filas += [{"Nota": i, "Fecha": "", "Similitud": s, "Usada": "no (bajo el umbral)"} for i, s in a["descartadas_por_umbral"]]
-            st.dataframe(filas, hide_index=True, use_container_width=True)
+            st.dataframe(filas, hide_index=True, width="stretch")
         metricas = json.loads(RUTA_METRICAS.read_text(encoding="utf-8"))
         st.markdown("#### Modelo de ML")
         st.markdown(f"{metricas['modelo']} · {metricas['dataset']} · objetivo: {metricas['objetivo']} · "
