@@ -1,20 +1,8 @@
-"""Entrena el clasificador de neumonía y lo evalúa sobre datos que nunca vio.
-
-1. Dividir los datos en entrenamiento (60 %), validación (20 %) y test (20 %).
-2. Entrenar un modelo base simple (regresión logística) para tener contra qué comparar.
-3. Entrenar XGBoost, usando validación para frenar antes de sobreajustar (early stopping).
-4. Elegir el umbral de decisión en validación: preferimos no perder neumonías
-   (alta sensibilidad / recall), aunque eso genere más falsas alarmas.
-5. Medir TODO una sola vez sobre test y guardar modelo, métricas y gráficos.
-6. Comparar errores entre subgrupos (sexo, mayores de 65) como análisis de fairness.
-
-Uso:  python -m preconsulta.ml.entrenar
-"""
 import json
 
 import matplotlib
 
-matplotlib.use("Agg")  # genera imágenes sin abrir ventanas
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -45,11 +33,10 @@ from preconsulta.config import (
     SEMILLA,
 )
 
-RECALL_MINIMO = 0.85  # queremos detectar al menos 85 de cada 100 neumonías
+RECALL_MINIMO = 0.85
 
 
 def dividir(df):
-    """60/20/20 estratificado: cada parte conserva la misma proporción de neumonías."""
     train, resto = train_test_split(df, test_size=0.4, stratify=df[OBJETIVO], random_state=SEMILLA)
     val, test = train_test_split(resto, test_size=0.5, stratify=resto[OBJETIVO], random_state=SEMILLA)
     return train, val, test
@@ -71,11 +58,6 @@ def metricas(y, prob, umbral):
 
 
 def elegir_umbral(y_val, prob_val, recall_minimo=RECALL_MINIMO):
-    """El umbral más alto que todavía alcanza el recall mínimo en validación.
-
-    Más alto = menos falsas alarmas. Lo elegimos en validación, nunca en test,
-    para que la métrica de test siga siendo una estimación honesta.
-    """
     for umbral in np.arange(0.95, 0.0, -0.01):
         if recall_score(y_val, prob_val >= umbral) >= recall_minimo:
             return round(float(umbral), 2)
@@ -90,21 +72,18 @@ def main():
     X_te, y_te = test[FEATURES], test[OBJETIVO]
     print(f"Entrenamiento {len(train)} | validación {len(val)} | test {len(test)}")
 
-    # --- Modelo base: regresión logística --------------------------------
-    # Necesita imputar faltantes (no acepta NaN) y escalar las variables.
     base = make_pipeline(SimpleImputer(strategy="median"), StandardScaler(), LogisticRegression())
     base.fit(X_tr, y_tr)
     auroc_base = roc_auc_score(y_te, base.predict_proba(X_te)[:, 1])
 
-    # --- XGBoost ---------------------------------------------------------
     modelo = XGBClassifier(
-        n_estimators=600,  # máximo de árboles; early stopping corta antes
-        max_depth=3,  # árboles poco profundos = menos sobreajuste
-        learning_rate=0.05,  # cada árbol corrige "un poquito" a los anteriores
+        n_estimators=600,
+        max_depth=3,
+        learning_rate=0.05,
         subsample=0.8,
         colsample_bytree=0.8,
-        eval_metric="logloss",  # premia probabilidades bien calibradas, no solo el orden
-        early_stopping_rounds=40,  # si 40 árboles seguidos no mejoran en validación, frena
+        eval_metric="logloss",
+        early_stopping_rounds=40,
         random_state=SEMILLA,
     )
     modelo.fit(X_tr, y_tr, eval_set=[(X_val, y_val)], verbose=False)
@@ -129,7 +108,6 @@ def main():
         "subgrupos_test": {},
     }
 
-    # --- Fairness: ¿el modelo se equivoca igual en todos los grupos? -----
     grupos = {
         "sexo=F": test.sexo == "F",
         "sexo=M": test.sexo == "M",
@@ -139,7 +117,6 @@ def main():
     for nombre, mascara in grupos.items():
         resultado["subgrupos_test"][nombre] = metricas(y_te[mascara], prob_te[mascara], umbral)
 
-    # --- Guardar ------------------------------------------------------------
     DIR_MODELOS.mkdir(parents=True, exist_ok=True)
     modelo.save_model(RUTA_MODELO)
     (DIR_MODELOS / "umbral.json").write_text(json.dumps({"umbral": umbral}))
