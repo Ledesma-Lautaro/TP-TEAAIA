@@ -92,10 +92,11 @@ sirve con cualquier paciente.
 ## Repetir la validación
 
 ```bash
-python -m pytest -q                          # 25 tests: validación, verificador, modelo y RAG
+python -m pytest -q                          # 26 tests: validación, verificador, modelo y RAG
 python -m preconsulta.rag.evaluar            # precisión y recall de la recuperación
 python -m preconsulta.evaluacion.benchmark   # benchmark de 7 casos con el LLM configurado
 python -m preconsulta.evaluacion.juez gemini # LLM como evaluador de los resúmenes (requiere clave)
+python -m preconsulta.evaluacion.simular_chat # entrevista por chat simulada con P-0388 (requiere clave)
 ```
 
 Para comparar con el modo sin LLM: `LLM_PROVEEDOR=plantilla python -m preconsulta.evaluacion.benchmark`
@@ -142,6 +143,7 @@ preconsulta/
   evaluacion/
     benchmark.py           benchmark de casos con chequeos automáticos
     juez.py                LLM como evaluador con rúbrica
+    simular_chat.py        conversación simulada con el agente
 app.py                     interfaz Streamlit
 tests/                     tests automáticos (pytest)
 data/                      consultas, pacientes, notas, etiquetas de relevancia y casos del benchmark

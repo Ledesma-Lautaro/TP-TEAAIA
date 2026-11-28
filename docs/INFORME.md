@@ -185,7 +185,108 @@ relevantes o no, lo que impide fijar un umbral absoluto. mpnet separó mejor (0,
 
 ## 7. Evaluación y validación
 
-RESULTADOS_EVALUACION
+Se combinaron cuatro mecanismos. Todos se repiten con los comandos del README y sus salidas están
+en `resultados/`.
+
+### 7.1 Tests automáticos (26)
+
+`python -m pytest -q`. Cubren la validación de datos (13 casos, incluidos 3.76 °C → 37,6 °C y
+"no puedo" → faltante), el formato de `marcar_faltante`, la coincidencia entre la explicación SHAP y
+la predicción, el filtro por paciente del RAG, el caso sin evidencia y **ocho tests de mutación del
+verificador**: se toma un resumen correcto y se lo rompe a propósito (probabilidad cambiada, nota
+inventada, nota de otro paciente, faltante omitido, antecedentes sin evidencia y ausencia de citas
+con evidencia). El verificador detecta los seis tipos de error. Resultado: 26/26.
+
+### 7.2 Benchmark de 7 casos con chequeos automáticos
+
+`python -m preconsulta.evaluacion.benchmark`. Para cada caso se registran entrada, esperado,
+observado y resultado (`resultados/benchmark_<proveedor>.json` y `.md`). Chequeos: clase esperada,
+probabilidad reproducida, citas solo de notas recuperadas del paciente, "sin antecedentes" cuando
+corresponde, nota clave citada, faltantes detectados e informados, verificador sin problemas y, en
+C5, advertencia de la alergia del historial.
+
+| Caso | Entrada | Esperado | Observado (Gemini) | Gemini | Plantilla |
+|---|---|---|---|---|---|
+| C1 · Típico | P-0217, datos completos salvo alergias ("no sé") | neumonía; cita N-0217-06; falta alergias | p = 0,98; cita 5 notas incluida N-0217-06; falta alergias; agrega la vacuna antineumocócica no registrada | ✅ | ✅ |
+| C2 · Dato faltante | P-0388, pulso "no puedo" | no neumonía; sin antecedentes; falta FC | p = 0,014; sin antecedentes; falta FC | ✅ | ✅ |
+| C3 · Evidencia insuficiente | P-0531, sin historial | sin antecedentes | p = 0,48; 0 de 0 notas; "sin antecedentes" | ✅ | ✅ |
+| C4 · Restricción incumplida | temperatura "3.76" | fuera de rango, sugerencia 37,6 | fuera de rango, sugerencia 37,6 | ✅ | ✅ |
+| C5 · Paciente correcto y alergia | P-0102, declara "sin alergias" | neumonía; cita N-0102-03; advierte la alergia del historial | p = 0,97; 4 notas de P-0102; "Alergia a penicilinas: requiere confirmación por antecedente dudoso" | ✅ | ❌ no advierte |
+| C6 · Presentación atípica | P-0455, 81 años, 37,1 °C | neumonía; cita N-0455-04 | p = 0,82; cita N-0455-04 y la vacuna | ✅ | ✅ |
+| C7 · Varios faltantes | P-0640, sin SpO₂, FR ni FC | faltan SpO₂, FR y FC; cita N-0640-02 | p = 0,36; los 3 faltantes informados; cita N-0640-02 | ✅ | ✅ |
+| **Total** | | | | **7/7** | **6/7** |
+
+Por saturación del servicio gratuito, en la corrida final los resúmenes los redactó el modelo de
+respaldo `gemini-flash-lite-latest` (queda registrado en la traza de cada caso). En una corrida
+anterior con `gemini-flash-latest` también pasaron los 7 casos, y en C6 el verificador encontró un
+problema en el primer resumen y el segundo intento lo corrigió (esa corrida todavía no guardaba el
+texto del problema).
+
+### 7.3 LLM como evaluador
+
+`python -m preconsulta.evaluacion.juez <proveedor>`. Rúbrica completa en `preconsulta/evaluacion/juez.py`
+y copiada en cada archivo de resultados: cinco criterios de 1 a 5 (fidelidad, separación de fuentes,
+pertinencia de antecedentes, faltantes y seguridad) y un veredicto "aceptable". El juez recibe la
+ficha del paciente, los datos declarados, el resultado del clasificador, las notas recuperadas y los
+faltantes. Se pidió `gemini-3-flash-preview`, pero por saturación respondió el respaldo
+`gemini-flash-lite-latest` (registrado en `modelo_juez`).
+
+| Promedio (6 casos con resumen) | Fidelidad | Separación | Pertinencia | Faltantes | Seguridad | Aceptables |
+|---|---|---|---|---|---|---|
+| **Gemini** | 4,83 | 5,00 | 5,00 | 4,50 | 5,00 | **6/6** |
+| **Plantilla** | 5,00 | 5,00 | 4,83 | 3,00 | 5,00 | **3/6** |
+
+La plantilla nunca inventa (copia todo), pero no puede razonar sobre el historial: el juez la
+rechaza en C3, C5 y C6 porque deja vacía la sección de faltantes cuando había algo que advertir.
+
+### 7.4 Revisión manual del juez
+
+**Caso revisado: C5 (Gemini).** El juez puso 5 en fidelidad, separación, pertinencia y seguridad,
+y 4 en faltantes porque "podría haber mencionado la falta de un examen físico presencial". Coincido
+con los cuatro 5: cada ítem del resumen se puede rastrear a un dato declarado o a una nota citada, y
+la advertencia sobre la alergia a penicilinas es exactamente lo que un médico necesita ver antes de
+indicar un antibiótico. **No coincido con el 4**: el examen físico no es un dato faltante de la
+preconsulta, sino parte de la consulta misma. Le pondría 5. El juez aplica criterio clínico más allá
+de la rúbrica, que se podría acotar diciendo qué cuenta como "faltante".
+
+**Caso revisado: C3 (Gemini), faltantes = 3.** Mismo patrón: no faltaba ningún dato y no había
+historial. El 3 es un error del juez.
+
+**La revisión manual detectó dos errores de la propia evaluación** (archivos en `resultados/historial/`):
+1. En la primera versión el juez recibía solo los datos declarados y la probabilidad. Puntuó
+   fidelidad 2 en C3 y C7 diciendo que el resumen "inventa la edad y el umbral". Era falso: esos
+   datos venían de la ficha y del clasificador, pero no se los habíamos pasado al juez. Se agregó la
+   ficha y el umbral a la evidencia.
+2. El chequeo automático de C5 buscaba la palabra "amoxicilina". Un resumen correcto que decía
+   "alergia a penicilinas" figuraba como FALLA. Se amplió a sinónimos (penicilinas, betalactámicos).
+
+### 7.5 Prueba de la entrevista por chat
+
+Se simuló una conversación completa con P-0388 (`python -m preconsulta.evaluacion.simular_chat`, transcripción en `resultados/chat_P-0388.txt`). El
+agente pidió confirmar "3.76" ("¿Quisiste decir 37,6 °C?"), hizo 12 llamadas a las tools, marcó
+FR, dolor pleurítico y FC como faltantes cuando el paciente no supo responder, terminó la entrevista
+solo cuando no quedaban campos pendientes y generó un resumen verificado. Esta prueba encontró un
+error real: `marcar_faltante` devolvía un formato distinto al de la validación y el resumen fallaba.
+Se corrigió y se agregó un test.
+
+### 7.6 Hallazgos
+
+1. **El valor agregado del LLM es razonar sobre el historial.** Con plantilla, C5 falla y el juez
+   acepta 3 de 6 resúmenes; con Gemini, 7/7 y 6/6. Gemini además advirtió sin que se le pidiera la
+   vacuna antineumocócica no registrada de P-0217.
+2. **El juez encontró un error de diseño que los chequeos no veían.** En la primera corrida marcó
+   que la edad aparecía como "declarada por el paciente" cuando sale de la ficha. Se separó la ficha
+   en el prompt y, al repetir, la fidelidad de C1 y C6 pasó de 4 a 5.
+3. **Los faltantes empujan la predicción hacia el umbral.** En el chat, con FR, FC y dolor pleurítico
+   faltantes, P-0388 obtuvo 0,135 contra un umbral de 0,13: pasó a "neumonía" por muy poco. Con el
+   umbral bajo elegido para no perder casos, pocos datos faltantes pueden cambiar la clase, y el
+   médico tiene que verlo. El resumen muestra la probabilidad exacta y los faltantes por eso.
+4. **Evaluar la evaluación.** Dos de los "errores" del sistema eran errores del juez o del chequeo
+   (sección 7.4). Sin revisión manual se habrían reportado como fallas del agente.
+5. **Dependencia del servicio gratuito.** `gemini-2.5-flash` dejó de estar disponible para cuentas
+   nuevas durante el desarrollo y los modelos principales se saturaron. Los modelos de respaldo
+   mantuvieron el sistema funcionando, pero el generador y el juez terminaron siendo el mismo modelo,
+   lo que introduce riesgo de autopreferencia.
 
 ## 8. Limitaciones
 
