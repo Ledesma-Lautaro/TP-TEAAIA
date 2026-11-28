@@ -6,7 +6,7 @@ Entrega: **6 de diciembre de 2026**. Tema 1: asistente de preconsulta médica (n
 |---|---|---|---|
 | 1. Datos y modelo ML | 26 al 28 nov | Dataset sintético, XGBoost entrenado, métricas y fairness | ✅ Hecho |
 | 2. Notas clínicas y RAG | 29 nov al 1 dic | Notas simuladas con id, fecha y paciente; índice vectorial filtrado por paciente | ✅ Hecho |
-| 3. Agente y UI | 1 al 3 dic | Grafo LangGraph con tools (validar, clasificar, recuperar, resumir); app Streamlit | Pendiente |
+| 3. Agente y UI | 1 al 3 dic | Grafo LangGraph con tools (validar, clasificar, recuperar, resumir); app Streamlit | En curso |
 | 4. Evaluación y entrega | 4 al 6 dic | Benchmark de 6 casos, README reproducible, diagrama e informe | Pendiente |
 
 ## Stack (todo gratuito)

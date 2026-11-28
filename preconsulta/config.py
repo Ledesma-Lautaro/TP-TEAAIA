@@ -31,3 +31,6 @@ COLECCION_NOTAS = "notas_clinicas"
 MODELO_EMBEDDINGS = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
 K_RAG = 5
 UMBRAL_RAG = 0.45
+
+LLM_PROVEEDOR_POR_DEFECTO = "gemini"
+LLM_MODELO_POR_DEFECTO = {"gemini": "gemini-2.5-flash", "groq": "llama-3.3-70b-versatile"}

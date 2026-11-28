@@ -1,0 +1,172 @@
+import json
+import uuid
+
+import streamlit as st
+from langchain_core.messages import AIMessage, HumanMessage
+
+from preconsulta.agente.grafo import construir_grafo, desde_formulario
+from preconsulta.agente.herramientas import CAMPOS_ENTREVISTA, ficha_paciente
+from preconsulta.agente.llm import descripcion_llm
+from preconsulta.agente.validacion import BINARIAS, ETIQUETAS, validar_dato
+from preconsulta.config import RUTA_METRICAS, RUTA_PACIENTES, VARIABLES
+
+st.set_page_config(page_title="Preconsulta Neumonía", page_icon="🫁", layout="wide")
+
+SALUDO = "Hola. Te hago unas preguntas para que el equipo médico tenga tu información antes de verte. ¿Por qué consultás hoy?"
+
+COLORES = {"Paciente": "#9A6400", "Clasificador": "#6B45A8", "Historial": "#1B7A6A", "Falta": "#B3261E"}
+
+CASOS_DEMO = {
+    "P-0217": dict(motivo="Tos con flema y fiebre desde hace 5 días", temp="38.9", spo2="91", fr="26", fc="104",
+                   tos_prod=True, disnea=True, pleur=True, epoc=True, medicacion="Tiotropio inhalado", alergias="no sé"),
+    "P-0388": dict(motivo="Tos seca y algo de fiebre desde hace 3 días", temp="3.76", spo2="97", fr="18", fc="",
+                   tos_prod=False, disnea=False, pleur=False, epoc=False, medicacion="Ninguna", alergias="Ninguna"),
+}
+
+
+@st.cache_resource
+def grafo():
+    return construir_grafo()
+
+
+def etiqueta(fuente):
+    return f"<span style='background:{COLORES[fuente]};color:white;padding:2px 8px;border-radius:99px;font-size:12px'>{fuente}</span>"
+
+
+def reiniciar(id_paciente):
+    st.session_state.hilo = f"{id_paciente}-{uuid.uuid4().hex[:8]}"
+    st.session_state.resultado = None
+
+
+def config():
+    return {"configurable": {"thread_id": st.session_state.hilo}}
+
+
+def ejecutar(entrada):
+    try:
+        with st.spinner("El agente está trabajando…"):
+            st.session_state.resultado = grafo().invoke(entrada, config())
+    except Exception as error:
+        st.error(f"No se pudo llamar al LLM: {error}\n\nRevisá que el archivo .env tenga GOOGLE_API_KEY (ver .env.example).")
+
+
+pacientes = json.loads(RUTA_PACIENTES.read_text(encoding="utf-8"))
+with st.sidebar:
+    st.title("🫁 Preconsulta")
+    st.caption("Prueba de concepto académica con datos simulados. No da diagnósticos.")
+    id_paciente = st.selectbox("Paciente", [p["id_paciente"] for p in pacientes],
+                               format_func=lambda i: f"{i} · {ficha_paciente(i)['nombre']}")
+    modo = st.radio("Cómo responde el paciente", ["Formulario", "Chat con el agente"])
+    if st.session_state.get("paciente_actual") != (id_paciente, modo):
+        st.session_state.paciente_actual = (id_paciente, modo)
+        reiniciar(id_paciente)
+    if st.button("Empezar de nuevo"):
+        reiniciar(id_paciente)
+    proveedor, modelo = descripcion_llm()
+    st.caption(f"LLM: {proveedor} · {modelo}")
+
+ficha = ficha_paciente(id_paciente)
+tab_paciente, tab_medico, tab_traza = st.tabs(["👤 Paciente", "🩺 Médico", "🔍 Cómo se generó"])
+
+with tab_paciente:
+    st.subheader(f"{ficha['nombre']} · {ficha['edad']} años")
+    if modo == "Formulario":
+        base = CASOS_DEMO.get(id_paciente, {})
+        with st.form("formulario"):
+            datos = {"motivo": st.text_input("¿Por qué consultás?", base.get("motivo", ""))}
+            columnas = st.columns(4)
+            for i, campo in enumerate(["temp", "spo2", "fr", "fc"]):
+                nombre, unidad = VARIABLES[campo][0], VARIABLES[campo][1]
+                datos[campo] = columnas[i].text_input(f"{nombre} ({unidad})", base.get(campo, ""), help="Dejalo vacío si no lo sabés")
+            columnas = st.columns(4)
+            for i, campo in enumerate(BINARIAS):
+                datos[campo] = "sí" if columnas[i].checkbox(ETIQUETAS[campo], base.get(campo, False)) else "no"
+            datos["medicacion"] = st.text_input("Medicación habitual", base.get("medicacion", ""))
+            datos["alergias"] = st.text_input("Alergias a medicamentos", base.get("alergias", ""), help="Escribí «no sé» si no lo sabés")
+            enviar = st.form_submit_button("Enviar al médico", type="primary")
+
+        revision = {c: validar_dato(c, datos.get(c)) for c in CAMPOS_ENTREVISTA}
+        problemas = {c: r for c, r in revision.items() if r["estado"] in {"fuera_de_rango", "invalido"}}
+        for r in problemas.values():
+            st.warning(f"**{r['etiqueta']}**: {r['mensaje']}")
+        if enviar:
+            if problemas:
+                st.error("Corregí los valores marcados antes de enviar.")
+            else:
+                ejecutar(desde_formulario(id_paciente, datos))
+                if st.session_state.resultado:
+                    st.success("Listo. El resumen está en la pestaña Médico.")
+    else:
+        estado = grafo().get_state(config()).values
+        for m in estado.get("messages", []):
+            if isinstance(m, HumanMessage):
+                st.chat_message("user").write(m.content)
+            elif isinstance(m, AIMessage) and m.text:
+                st.chat_message("assistant").write(m.text)
+        if not estado.get("messages"):
+            st.chat_message("assistant").write(SALUDO)
+        if estado.get("resumen"):
+            st.success("Entrevista terminada. El resumen está en la pestaña Médico.")
+        elif texto := st.chat_input("Escribí tu respuesta"):
+            entrada = {"messages": [HumanMessage(texto)]}
+            if not estado:
+                entrada = {"id_paciente": id_paciente, "messages": [AIMessage(SALUDO), HumanMessage(texto)]}
+            ejecutar(entrada)
+            st.rerun()
+
+resultado = st.session_state.get("resultado") or grafo().get_state(config()).values
+
+with tab_medico:
+    resumen = resultado.get("resumen") if resultado else None
+    if not resumen:
+        st.info("Todavía no hay resumen. Completá la preconsulta en la pestaña Paciente.")
+    else:
+        p = resultado["prediccion"]
+        st.subheader(f"Resumen de preconsulta · {ficha['nombre']} ({id_paciente})")
+        st.markdown(f"**Motivo:** {resumen['motivo']}")
+        c1, c2, c3 = st.columns(3)
+        c1.metric("Probabilidad de neumonía", f"{p['probabilidad']:.2f}", help="Estimación del clasificador, no es un diagnóstico")
+        c2.metric("Umbral", f"{p['umbral']:.2f}")
+        c3.metric("Clase", p["clase"])
+
+        st.markdown(f"#### {etiqueta('Paciente')} Lo que declaró", unsafe_allow_html=True)
+        for item in resumen["declarado_por_paciente"]:
+            st.markdown(f"- {item}")
+        st.markdown(f"#### {etiqueta('Clasificador')} Resultado del modelo", unsafe_allow_html=True)
+        st.markdown(resumen["resultado_clasificador"])
+        st.markdown(f"#### {etiqueta('Historial')} Antecedentes", unsafe_allow_html=True)
+        if resumen["sin_antecedentes_relevantes"] or not resumen["antecedentes"]:
+            st.markdown("_No se encontraron antecedentes relevantes en el historial._")
+        textos = {n["id_nota"]: n for n in resultado["antecedentes"]["notas"]}
+        for a in resumen["antecedentes"]:
+            with st.expander(f"{a['fecha']} · {a['resumen']}  [{a['id_nota']}]"):
+                nota = textos.get(a["id_nota"])
+                st.write(nota["texto"] if nota else "⚠️ Esta nota no está entre las recuperadas.")
+        st.markdown(f"#### {etiqueta('Falta')} Información faltante o a confirmar", unsafe_allow_html=True)
+        for item in resumen["informacion_faltante"] or ["Nada"]:
+            st.markdown(f"- {item}")
+        if resultado.get("problemas_verificacion"):
+            st.error("El verificador encontró problemas que no se pudieron corregir:\n\n" + "\n".join(f"- {x}" for x in resultado["problemas_verificacion"]))
+        else:
+            st.caption(f"✅ Verificado automáticamente en {resultado['intentos_resumen']} intento(s).")
+
+with tab_traza:
+    if not resultado or not resultado.get("traza"):
+        st.info("Acá vas a ver cada decisión del agente.")
+    else:
+        st.markdown("#### Decisiones del agente")
+        for paso in resultado["traza"]:
+            st.markdown(f"- {paso}")
+        st.markdown("#### Validación de datos")
+        st.dataframe([{"Dato": v["etiqueta"], "Estado": v["estado"], "Valor": v["valor"], "Nota": v["mensaje"]} for v in resultado["validacion"].values()],
+                     hide_index=True, use_container_width=True)
+        if resultado.get("antecedentes"):
+            a = resultado["antecedentes"]
+            st.markdown(f"#### Recuperación (umbral {a['umbral']}, {a['notas_indexadas_del_paciente']} notas del paciente)")
+            filas = [{"Nota": n["id_nota"], "Fecha": n["fecha"], "Similitud": n["similitud"], "Usada": "sí"} for n in a["notas"]]
+            filas += [{"Nota": i, "Fecha": "", "Similitud": s, "Usada": "no (bajo el umbral)"} for i, s in a["descartadas_por_umbral"]]
+            st.dataframe(filas, hide_index=True, use_container_width=True)
+        metricas = json.loads(RUTA_METRICAS.read_text(encoding="utf-8"))
+        st.markdown("#### Modelo de ML")
+        st.markdown(f"{metricas['modelo']} · {metricas['dataset']} · objetivo: {metricas['objetivo']} · "
+                    f"AUROC en test {metricas['test']['auroc']} · recall {metricas['test']['recall_sensibilidad']}")

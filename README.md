@@ -51,6 +51,24 @@ Con k=5 y umbral 0,45: precisión media **0,96** y recall medio **0,90** sobre 6
 
 Si la descarga del modelo se queda trabada, probá con `HF_HUB_DISABLE_XET=1` antes del comando.
 
+## Paso 3 · Agente e interfaz
+
+1. Sacá una API key gratis en [Google AI Studio](https://aistudio.google.com/apikey).
+2. Copiá `.env.example` a `.env` y poné tu clave en `GOOGLE_API_KEY`.
+3. Construí el índice si no lo hiciste (`python -m preconsulta.rag.indexar`) y corré:
+
+```bash
+streamlit run app.py
+```
+
+Se abre en http://localhost:8501. Para probar:
+
+- **Caso exitoso**: paciente P-0217, modo Formulario (viene precargado), "Enviar al médico". El resumen cita notas de su neumonía de 2024 y marca las alergias como faltantes.
+- **Caso problemático**: paciente P-0388, modo Formulario. La temperatura viene como 3.76 y la app pide corregirla a 37,6. Con eso, el resumen indica que no hay antecedentes relevantes y que falta la frecuencia cardíaca.
+- **Chat**: cualquier paciente en modo "Chat con el agente".
+
+Para usar Groq en lugar de Gemini: `LLM_PROVEEDOR=groq` y `GROQ_API_KEY` en `.env`.
+
 ## Estructura
 
 ```
@@ -64,6 +82,14 @@ preconsulta/
     indexar.py           embeddings de las notas e índice Chroma
     recuperar.py         búsqueda filtrada por paciente con umbral
     evaluar.py           precisión y recall de la recuperación
+  agente/
+    validacion.py        reglas de validación de cada dato
+    herramientas.py      tools del agente (registrar datos, clasificar, buscar antecedentes)
+    prompts.py           instrucciones del LLM
+    resumen.py           esquema del resumen y verificador automático
+    grafo.py             flujo del agente con LangGraph
+    llm.py               elección del LLM (Gemini o Groq)
+app.py                   interfaz Streamlit
 data/                    consultas sintéticas, pacientes, notas clínicas y etiquetas de relevancia
 models/                  modelo entrenado y métricas
 docs/
