@@ -39,14 +39,26 @@ def nota_a_documento(nota):
     )
 
 
+def cargar_documentos():
+    notas = json.loads(RUTA_NOTAS.read_text(encoding="utf-8"))
+    return [nota_a_documento(n) for n in notas], len({n["id_paciente"] for n in notas})
+
+
+def indice_con_notas():
+    indice = abrir_indice()
+    if not indice.get(limit=1)["ids"]:
+        documentos, _ = cargar_documentos()
+        indice.add_documents(documentos, ids=[d.id for d in documentos])
+    return indice
+
+
 def construir_indice():
     if DIR_CHROMA.exists():
         shutil.rmtree(DIR_CHROMA)
-    notas = json.loads(RUTA_NOTAS.read_text(encoding="utf-8"))
-    documentos = [nota_a_documento(n) for n in notas]
+    documentos, n_pacientes = cargar_documentos()
     indice = abrir_indice()
     indice.add_documents(documentos, ids=[d.id for d in documentos])
-    return len(documentos), len({n["id_paciente"] for n in notas})
+    return len(documentos), n_pacientes
 
 
 def main():

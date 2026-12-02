@@ -2,13 +2,13 @@ import json
 import sys
 
 from preconsulta.config import K_RAG, UMBRAL_RAG
-from preconsulta.rag.indexar import abrir_indice
+from preconsulta.rag.indexar import indice_con_notas
 
 CONSULTA_BASE = "neumonía, infección respiratoria, tos, fiebre, radiografía de tórax, vacuna antineumocócica"
 
 
 def recuperar_antecedentes(id_paciente: str, consulta: str = CONSULTA_BASE, k: int = K_RAG, umbral: float = UMBRAL_RAG) -> dict:
-    indice = abrir_indice()
+    indice = indice_con_notas()
     total = len(indice.get(where={"id_paciente": id_paciente})["ids"])
     resultados = indice.similarity_search_with_score(consulta, k=k, filter={"id_paciente": id_paciente})
 
