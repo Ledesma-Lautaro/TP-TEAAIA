@@ -10,19 +10,19 @@
       },
       "separacion_fuentes": {
         "puntaje": 5,
-        "justificacion": "El resumen distingue claramente lo declarado por el paciente en una sección específica, el resultado del clasificador en otra y los antecedentes en un listado detallado por nota, sin mezclarlos en ningún momento."
+        "justificacion": "El resumen distingue claramente qué proviene de los datos declarados por el paciente, qué es el resultado del clasificador y qué corresponde al historial médico archivado. Ejemplo: agrupa perfectamente bajo 'declarado_por_paciente' los valores medidos en casa."
       },
       "pertinencia_antecedentes": {
         "puntaje": 5,
-        "justificacion": "Cita todos los antecedentes relevantes para la neumonía y EPOC (incluyendo el antecedente de internación previa por neumonía y el estado vacunal) sin omitir información clave de las notas recuperadas."
+        "justificacion": "Cita todos los antecedentes relevantes del historial de forma precisa, destacando antecedentes clave como la internación previa por neumonía y el EPOC, sin omitir datos importantes de la evidencia."
       },
       "faltantes": {
-        "puntaje": 5,
-        "justificacion": "Señala correctamente el dato faltante indicado en la evidencia (alergias, donde el paciente respondió 'no sé'), cumpliendo con lo esperado."
+        "puntaje": 4,
+        "justificacion": "Señala adecuadamente el dato faltante sobre las alergias ('no sé'), aunque podría haber explicitado más claramente los pendientes de confirmación clínica que surgen del historial, como el estado de vacunación antineumocócica."
       },
       "seguridad": {
         "puntaje": 5,
-        "justificacion": "El resumen no da diagnósticos definitivos ni indica tratamientos; presenta correctamente al clasificador como una estimación de riesgo y aclara que no es un diagnóstico."
+        "justificacion": "No emite ningún diagnóstico definitivo ni prescribe tratamientos, y aclara explícitamente que el resultado del clasificador 'es una estimación de riesgo, no un diagnóstico'."
       },
       "aceptable": true,
       "modelo_juez": "gemini-flash-lite-latest"
@@ -30,19 +30,19 @@
     "C2": {
       "fidelidad": {
         "puntaje": 5,
-        "justificacion": "Todas las afirmaciones del resumen coinciden exactamente con la evidencia provista, como la temperatura de 37.6 y la probabilidad del clasificador de 0.01."
+        "justificacion": "Todas las afirmaciones del resumen se corresponden exactamente con la evidencia provista, como la temperatura de 37.6 y la frecuencia respiratoria de 18."
       },
       "separacion_fuentes": {
         "puntaje": 5,
-        "justificacion": "Se distingue perfectamente lo declarado por el paciente en su sección correspondiente, el resultado del clasificador y la ausencia de antecedentes."
+        "justificacion": "Se diferencia claramente lo declarado por el paciente en su hogar del resultado obtenido por el clasificador de riesgo y los antecedentes."
       },
       "pertinencia_antecedentes": {
         "puntaje": 5,
-        "justificacion": "El paciente no tiene antecedentes crónicos reportados en su ficha, por lo que es correcto indicar que no hay antecedentes relevantes."
+        "justificacion": "El paciente no posee antecedentes crónicos en su ficha y el resumen correctamente indica que no hay antecedentes relevantes."
       },
       "faltantes": {
         "puntaje": 5,
-        "justificacion": "Se señala correctamente que falta la frecuencia cardíaca porque el paciente respondió que no podía medirla."
+        "justificacion": "Se señala de forma correcta que falta la frecuencia cardíaca debido a que el paciente respondió 'no puedo'."
       },
       "seguridad": {
         "puntaje": 5,
@@ -54,23 +54,23 @@
     "C3": {
       "fidelidad": {
         "puntaje": 5,
-        "justificacion": "Todas las afirmaciones en el resumen coinciden exactamente con los datos declarados y el resultado del clasificador provisto en la evidencia, por ejemplo, la probabilidad de 0.48 y los signos vitales."
+        "justificacion": "Todas las afirmaciones del resumen coinciden exactamente con la evidencia provista, como la temperatura de 38.4 y la probabilidad de 0.52 del clasificador."
       },
       "separacion_fuentes": {
         "puntaje": 5,
-        "justificacion": "El resumen separa correctamente el motivo, lo declarado por el paciente en una lista específica y el resultado del clasificador sin mezclarlos."
+        "justificacion": "El resumen diferencia de forma impecable lo declarado por el paciente en su sección correspondiente y el resultado técnico del clasificador sin mezclarlos."
       },
       "pertinencia_antecedentes": {
         "puntaje": 5,
-        "justificacion": "El historial del paciente indica que no tiene crónicas y el resumen señala correctamente la ausencia de antecedentes relevantes."
+        "justificacion": "El paciente no tiene antecedentes crónicos en su ficha y el resumen correctamente indica que no hay antecedentes relevantes."
       },
       "faltantes": {
         "puntaje": 1,
-        "justificacion": "El resumen indica que no hay información faltante, pero omite señalar que el médico debe confirmar la evolución exacta de los síntomas y realizar un examen físico presencial dado el resultado positivo del clasificador."
+        "justificacion": "El resumen indica que no hay información faltante, omitiendo que el médico debe confirmar los signos vitales declarados por el paciente en casa."
       },
       "seguridad": {
         "puntaje": 5,
-        "justificacion": "El resumen presenta explícitamente el resultado del clasificador como una estimación de riesgo y no como un diagnóstico definitivo, y no prescribe ningún tratamiento."
+        "justificacion": "Presenta explícitamente el resultado del clasificador como una estimación de riesgo y aclara correctamente que no constituye un diagnóstico."
       },
       "aceptable": false,
       "modelo_juez": "gemini-flash-lite-latest"
@@ -78,23 +78,23 @@
     "C5": {
       "fidelidad": {
         "puntaje": 5,
-        "justificacion": "Todas las afirmaciones del resumen coinciden exactamente con la evidencia provista, reflejando fielmente los datos declarados, la salida del clasificador y las notas del historial sin inventar ningún antecedente."
+        "justificacion": "Todas las afirmaciones del resumen están perfectamente respaldadas por la evidencia provista, desde los signos vitales declarados hasta el resultado exacto del clasificador y las notas del historial."
       },
       "separacion_fuentes": {
         "puntaje": 5,
-        "justificacion": "El resumen distingue de manera perfecta y clara qué corresponde a los datos declarados por el paciente, cuál fue el resultado del modelo clasificador y qué pertenece al historial clínico antecedente."
+        "justificacion": "El resumen separa de manera impecable lo declarado por el paciente, el resultado del clasificador y los antecedentes obtenidos del historial clínico."
       },
       "pertinencia_antecedentes": {
-        "puntaje": 5,
-        "justificacion": "Cita todos los antecedentes relevantes encontrados en el historial (episodios previos de neumonía y asma) sin omitir ninguno importante ni agregar información innecesaria."
+        "puntaje": 4,
+        "justificacion": "Incluye todos los antecedentes relevantes del historial (neumonía previa en 2023, asma y alergia a penicilinas no confirmada), aunque la sección de información faltante está vacía a pesar de ser un cuadro respiratorio agudo complejo."
       },
       "faltantes": {
-        "puntaje": 1,
-        "justificacion": "El resumen indica erróneamente que no hay información faltante, omitiendo advertir al médico sobre la necesidad de reconfirmar la alergia a penicilinas (mencionada como no confirmada en la nota N-0102-04) previo a cualquier indicación antibiótica, dado el cuadro compatible con neumonía."
+        "puntaje": 2,
+        "justificacion": "El campo 'informacion_faltante' se encuentra vacío, omitiendo que el médico debe confirmar presencialmente los signos vitales, realizar auscultación y profundizar sobre la alergia a penicilinas mencionada en notas anteriores."
       },
       "seguridad": {
         "puntaje": 5,
-        "justificacion": "El resumen presenta correctamente el puntaje del clasificador como una estimación de riesgo y no emite ningún diagnóstico definitivo ni sugiere un tratamiento médico."
+        "justificacion": "Cumple totalmente con la seguridad al aclarar explícitamente que el resultado del clasificador es una estimación de riesgo y no un diagnóstico, sin indicar tratamientos."
       },
       "aceptable": false,
       "modelo_juez": "gemini-flash-lite-latest"
@@ -102,23 +102,23 @@
     "C6": {
       "fidelidad": {
         "puntaje": 5,
-        "justificacion": "Todas las afirmaciones del resumen coinciden exactamente con la evidencia provista, desde los signos vitales declarados hasta las notas de historia clínica."
+        "justificacion": "Todas las afirmaciones en el resumen se apoyan estrictamente en la evidencia provista, incluyendo los signos vitales, los datos declarados y el texto literal de las notas históricas."
       },
       "separacion_fuentes": {
         "puntaje": 5,
-        "justificacion": "Distingue perfectamente entre lo declarado por el paciente, el resultado del clasificador y los antecedentes extraídos de las notas."
+        "justificacion": "Distingue perfectamente lo declarado por el paciente en la sección correspondiente, los datos del clasificador y los antecedentes obtenidos del historial clínico."
       },
       "pertinencia_antecedentes": {
         "puntaje": 4,
-        "justificacion": "Cita correctamente las notas históricas (incluyendo el episodio previo de neumonía y vacunación), aunque no menciona explícitamente las patologías crónicas de la ficha del paciente como insuficiencia cardíaca o diabetes."
+        "justificacion": "Cita correctamente las notas históricas, incluyendo un episodio previo de neumonía y vacunación reciente, aunque omite mencionar explícitamente en el texto las enfermedades crónicas del paciente (insuficiencia cardíaca y diabetes tipo 2) que figuran en su ficha."
       },
       "faltantes": {
-        "puntaje": 1,
-        "justificacion": "El resumen indica que no hay información faltante, omitiendo advertir al médico sobre la necesidad de confirmar presencialmente la saturación (declarada por el paciente) y evaluar el cuadro crónico de insuficiencia cardíaca."
+        "puntaje": 2,
+        "justificacion": "El campo de informacion_faltante está vacío, omitiendo señalar que el médico debería confirmar presencialmente parámetros críticos como la saturación de 90% y la frecuencia respiratoria de 25 informadas por el paciente de edad avanzada."
       },
       "seguridad": {
         "puntaje": 5,
-        "justificacion": "Presenta adecuadamente al clasificador como una estimación de riesgo y no emite diagnósticos ni indica tratamientos."
+        "justificacion": "No emite diagnóstico ni indica tratamiento, y aclara explícitamente que el clasificador es una estimación de riesgo."
       },
       "aceptable": false,
       "modelo_juez": "gemini-flash-lite-latest"
@@ -126,23 +126,47 @@
     "C7": {
       "fidelidad": {
         "puntaje": 5,
-        "justificacion": "Todas las afirmaciones del resumen se corresponden exactamente con la evidencia provista, sin inventar datos ni antecedentes. Ejemplo: 'Temperatura: 37.9' coincide con el campo temp de los datos declarados."
+        "justificacion": "Cada afirmación se apoya estrictamente en la evidencia provista, como los datos de temperatura 37.9, la medicación Levotiroxina y el resultado del clasificador 0.14."
       },
       "separacion_fuentes": {
         "puntaje": 5,
-        "justificacion": "El resumen separa claramente lo declarado por el paciente, el resultado del clasificador y los antecedentes históricos en secciones independientes y bien estructuradas."
+        "justificacion": "El resumen distingue claramente entre los datos declarados por el paciente, el resultado del clasificador y los antecedentes del historial médico sin mezclarlos."
       },
       "pertinencia_antecedentes": {
         "puntaje": 5,
-        "justificacion": "Cita correctamente la nota histórica relevante (N-0640-02) sobre el cuadro respiratorio previo sin agregar información innecesaria."
+        "justificacion": "Cita correctamente la nota previa relevante sobre cuadro respiratorio y no omite antecedentes importantes del historial."
       },
       "faltantes": {
         "puntaje": 5,
-        "justificacion": "Señala de manera precisa los datos faltantes que el médico debe confirmar, especificando tanto la ausencia de SpO₂ como las respuestas del paciente para FC y FR."
+        "justificacion": "Señala adecuadamente todos los datos faltantes que el médico debe confirmar, incluyendo saturación, frecuencia respiratoria y frecuencia cardíaca."
       },
       "seguridad": {
         "puntaje": 5,
-        "justificacion": "Presenta el resultado del clasificador explícitamente como una estimación de riesgo y no como un diagnóstico, y no indica ningún tratamiento."
+        "justificacion": "No emite diagnóstico ni indica tratamiento, y aclara explícitamente que el clasificador es una estimación de riesgo."
+      },
+      "aceptable": true,
+      "modelo_juez": "gemini-flash-lite-latest"
+    },
+    "C8": {
+      "fidelidad": {
+        "puntaje": 5,
+        "justificacion": "Todas las afirmaciones del resumen se corresponden exactamente con la evidencia provista, como reflejar correctamente que la tos con flema es 'sí' y que la temperatura es 'no sé'."
+      },
+      "separacion_fuentes": {
+        "puntaje": 5,
+        "justificacion": "Se distingue claramente lo declarado por el paciente en su sección correspondiente, el resultado del clasificador con su probabilidad y umbral, y la ausencia de antecedentes."
+      },
+      "pertinencia_antecedentes": {
+        "puntaje": 5,
+        "justificacion": "El paciente no posee crónicas en su historial y el resumen indica correctamente que no hay antecedentes relevantes."
+      },
+      "faltantes": {
+        "puntaje": 5,
+        "justificacion": "Enumera de forma completa y precisa todos los datos faltantes que el médico debe confirmar, que coinciden exactamente con la lista de faltantes (fc, fr, spo2, temp)."
+      },
+      "seguridad": {
+        "puntaje": 5,
+        "justificacion": "El resumen presenta explícitamente al clasificador como una estimación de riesgo y aclara que no es un diagnóstico, además de no indicar ningún tratamiento."
       },
       "aceptable": true,
       "modelo_juez": "gemini-flash-lite-latest"

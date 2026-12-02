@@ -1,9 +1,12 @@
 {
-  "fecha": "2026-11-28T19:29:02",
+  "fecha": "2026-12-02T18:22:59",
   "proveedor": "plantilla",
   "modelo": "resumen por plantilla, sin LLM",
-  "casos_ok": 6,
-  "casos_total": 7,
+  "modelos_que_respondieron": [
+    "resumen por plantilla, sin LLM"
+  ],
+  "casos_ok": 7,
+  "casos_total": 8,
   "casos": [
     {
       "id": "C1",
@@ -35,8 +38,8 @@
         ]
       },
       "observado": {
-        "probabilidad": 0.98,
-        "umbral": 0.13,
+        "probabilidad": 0.988,
+        "umbral": 0.09,
         "clase": "neumonía",
         "notas_recuperadas": [
           "N-0217-02",
@@ -55,17 +58,21 @@
         "faltantes": [
           "alergias"
         ],
+        "alarmas": [
+          "Saturación de oxígeno de 91 %, por debajo de 92 %"
+        ],
         "informacion_faltante": [
           "Alergias a medicamentos: El paciente respondió: «no sé»"
         ],
-        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.98, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.99, por encima del umbral 0.09 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
         "intentos_resumen": 1,
         "problemas_verificacion": [],
-        "segundos": 7.2,
+        "segundos": 6.2,
         "traza": [
           "Paciente P-0217 cargado desde la ficha (edad 67).",
           "Validación final: 1 dato(s) faltante(s): alergias.",
-          "Clasificador: probabilidad 0.98 (umbral 0.13) → neumonía.",
+          "Señales de alarma: Saturación de oxígeno de 91 %, por debajo de 92 %",
+          "Clasificador: probabilidad 0.988 (umbral 0.09) → neumonía.",
           "RAG: 5 de 14 notas superaron el umbral (N-0217-13, N-0217-11, N-0217-07, N-0217-06, N-0217-02).",
           "Resumen redactado con plantilla (resumen por plantilla, sin LLM), intento 1.",
           "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
@@ -108,28 +115,31 @@
         "notas_obligatorias": [],
         "faltantes": [
           "fc"
-        ]
+        ],
+        "alarmas": []
       },
       "observado": {
-        "probabilidad": 0.014,
-        "umbral": 0.13,
+        "probabilidad": 0.011,
+        "umbral": 0.09,
         "clase": "no neumonía",
         "notas_recuperadas": [],
         "notas_citadas": [],
         "faltantes": [
           "fc"
         ],
+        "alarmas": [],
         "informacion_faltante": [
           "Frecuencia cardíaca: El paciente respondió: «no puedo»"
         ],
-        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.01, por debajo del umbral 0.13 (clase: no neumonía). Es una estimación de riesgo, no un diagnóstico.",
+        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.01, por debajo del umbral 0.09 (clase: no neumonía). Es una estimación de riesgo, no un diagnóstico.",
         "intentos_resumen": 1,
         "problemas_verificacion": [],
-        "segundos": 0.2,
+        "segundos": 0.1,
         "traza": [
           "Paciente P-0388 cargado desde la ficha (edad 34).",
           "Validación final: 1 dato(s) faltante(s): fc.",
-          "Clasificador: probabilidad 0.014 (umbral 0.13) → no neumonía.",
+          "Señales de alarma: ninguna.",
+          "Clasificador: probabilidad 0.011 (umbral 0.09) → no neumonía.",
           "RAG: 0 de 3 notas superaron el umbral (ninguna).",
           "Resumen redactado con plantilla (resumen por plantilla, sin LLM), intento 1.",
           "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
@@ -143,6 +153,7 @@
         "detecta_faltantes": true,
         "informa_faltantes": true,
         "verificador_sin_problemas": true,
+        "alarmas_esperadas": true,
         "clase_esperada": true
       },
       "resultado": "OK"
@@ -172,21 +183,23 @@
         "faltantes": []
       },
       "observado": {
-        "probabilidad": 0.479,
-        "umbral": 0.13,
+        "probabilidad": 0.516,
+        "umbral": 0.09,
         "clase": "neumonía",
         "notas_recuperadas": [],
         "notas_citadas": [],
         "faltantes": [],
+        "alarmas": [],
         "informacion_faltante": [],
-        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.48, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.52, por encima del umbral 0.09 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
         "intentos_resumen": 1,
         "problemas_verificacion": [],
         "segundos": 0.1,
         "traza": [
           "Paciente P-0531 cargado desde la ficha (edad 45).",
           "Validación final: 0 dato(s) faltante(s): ninguno.",
-          "Clasificador: probabilidad 0.479 (umbral 0.13) → neumonía.",
+          "Señales de alarma: ninguna.",
+          "Clasificador: probabilidad 0.516 (umbral 0.09) → neumonía.",
           "RAG: 0 de 0 notas superaron el umbral (ninguna).",
           "Resumen redactado con plantilla (resumen por plantilla, sin LLM), intento 1.",
           "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
@@ -261,8 +274,8 @@
         }
       },
       "observado": {
-        "probabilidad": 0.974,
-        "umbral": 0.13,
+        "probabilidad": 0.979,
+        "umbral": 0.09,
         "clase": "neumonía",
         "notas_recuperadas": [
           "N-0102-01",
@@ -277,15 +290,17 @@
           "N-0102-01"
         ],
         "faltantes": [],
+        "alarmas": [],
         "informacion_faltante": [],
-        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.97, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.98, por encima del umbral 0.09 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
         "intentos_resumen": 1,
         "problemas_verificacion": [],
-        "segundos": 0.2,
+        "segundos": 0.1,
         "traza": [
           "Paciente P-0102 cargado desde la ficha (edad 29).",
           "Validación final: 0 dato(s) faltante(s): ninguno.",
-          "Clasificador: probabilidad 0.974 (umbral 0.13) → neumonía.",
+          "Señales de alarma: ninguna.",
+          "Clasificador: probabilidad 0.979 (umbral 0.09) → neumonía.",
           "RAG: 4 de 5 notas superaron el umbral (N-0102-04, N-0102-03, N-0102-02, N-0102-01).",
           "Resumen redactado con plantilla (resumen por plantilla, sin LLM), intento 1.",
           "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
@@ -332,8 +347,8 @@
         "faltantes": []
       },
       "observado": {
-        "probabilidad": 0.815,
-        "umbral": 0.13,
+        "probabilidad": 0.838,
+        "umbral": 0.09,
         "clase": "neumonía",
         "notas_recuperadas": [
           "N-0455-04",
@@ -344,15 +359,19 @@
           "N-0455-04"
         ],
         "faltantes": [],
+        "alarmas": [
+          "Saturación de oxígeno de 90 %, por debajo de 92 %"
+        ],
         "informacion_faltante": [],
-        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.81, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.84, por encima del umbral 0.09 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
         "intentos_resumen": 1,
         "problemas_verificacion": [],
-        "segundos": 0.2,
+        "segundos": 0.1,
         "traza": [
           "Paciente P-0455 cargado desde la ficha (edad 81).",
           "Validación final: 0 dato(s) faltante(s): ninguno.",
-          "Clasificador: probabilidad 0.815 (umbral 0.13) → neumonía.",
+          "Señales de alarma: Saturación de oxígeno de 90 %, por debajo de 92 %",
+          "Clasificador: probabilidad 0.838 (umbral 0.09) → neumonía.",
           "RAG: 2 de 5 notas superaron el umbral (N-0455-05, N-0455-04).",
           "Resumen redactado con plantilla (resumen por plantilla, sin LLM), intento 1.",
           "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
@@ -401,8 +420,8 @@
         ]
       },
       "observado": {
-        "probabilidad": 0.361,
-        "umbral": 0.13,
+        "probabilidad": 0.136,
+        "umbral": 0.09,
         "clase": "neumonía",
         "notas_recuperadas": [
           "N-0640-02"
@@ -415,19 +434,21 @@
           "fr",
           "spo2"
         ],
+        "alarmas": [],
         "informacion_faltante": [
           "Saturación de oxígeno (SpO₂): No se informó",
           "Frecuencia respiratoria: El paciente respondió: «no sé»",
           "Frecuencia cardíaca: El paciente respondió: «no sé»"
         ],
-        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.36, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.14, por encima del umbral 0.09 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
         "intentos_resumen": 1,
         "problemas_verificacion": [],
-        "segundos": 0.2,
+        "segundos": 0.1,
         "traza": [
           "Paciente P-0640 cargado desde la ficha (edad 58).",
           "Validación final: 3 dato(s) faltante(s): spo2, fr, fc.",
-          "Clasificador: probabilidad 0.361 (umbral 0.13) → neumonía.",
+          "Señales de alarma: ninguna.",
+          "Clasificador: probabilidad 0.136 (umbral 0.09) → neumonía.",
           "RAG: 1 de 3 notas superaron el umbral (N-0640-02).",
           "Resumen redactado con plantilla (resumen por plantilla, sin LLM), intento 1.",
           "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
@@ -441,6 +462,85 @@
         "detecta_faltantes": true,
         "informa_faltantes": true,
         "verificador_sin_problemas": true
+      },
+      "resultado": "OK"
+    },
+    {
+      "id": "C8",
+      "nombre": "Señal de alarma (no puede respirar, sin mediciones)",
+      "entrada": {
+        "id_paciente": "P-0531",
+        "datos": {
+          "motivo": "No puedo respirar y tengo fiebre",
+          "temp": "no sé",
+          "spo2": "",
+          "fr": "no sé",
+          "fc": "no sé",
+          "tos_prod": "sí",
+          "disnea": "sí",
+          "pleur": "sí",
+          "epoc": "no",
+          "medicacion": "Ninguna",
+          "alergias": "Ninguna"
+        }
+      },
+      "esperado": {
+        "sin_antecedentes": true,
+        "notas_obligatorias": [],
+        "faltantes": [
+          "temp",
+          "spo2",
+          "fr",
+          "fc"
+        ],
+        "alarmas": [
+          "Paciente"
+        ]
+      },
+      "observado": {
+        "probabilidad": 0.814,
+        "umbral": 0.09,
+        "clase": "neumonía",
+        "notas_recuperadas": [],
+        "notas_citadas": [],
+        "faltantes": [
+          "fc",
+          "fr",
+          "spo2",
+          "temp"
+        ],
+        "alarmas": [
+          "Dificultad respiratoria grave: el paciente lo describió con sus palabras."
+        ],
+        "informacion_faltante": [
+          "Temperatura: El paciente respondió: «no sé»",
+          "Saturación de oxígeno (SpO₂): No se informó",
+          "Frecuencia respiratoria: El paciente respondió: «no sé»",
+          "Frecuencia cardíaca: El paciente respondió: «no sé»"
+        ],
+        "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.81, por encima del umbral 0.09 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+        "intentos_resumen": 1,
+        "problemas_verificacion": [],
+        "segundos": 0.1,
+        "traza": [
+          "Paciente P-0531 cargado desde la ficha (edad 45).",
+          "Validación final: 4 dato(s) faltante(s): temp, spo2, fr, fc.",
+          "Señales de alarma: Dificultad respiratoria grave: el paciente lo describió con sus palabras.",
+          "Clasificador: probabilidad 0.814 (umbral 0.09) → neumonía.",
+          "RAG: 0 de 0 notas superaron el umbral (ninguna).",
+          "Resumen redactado con plantilla (resumen por plantilla, sin LLM), intento 1.",
+          "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
+        ]
+      },
+      "chequeos": {
+        "reproduce_probabilidad": true,
+        "cita_solo_notas_del_paciente": true,
+        "sin_antecedentes_correcto": true,
+        "cita_notas_obligatorias": true,
+        "detecta_faltantes": true,
+        "informa_faltantes": true,
+        "verificador_sin_problemas": true,
+        "alarmas_esperadas": true
       },
       "resultado": "OK"
     }

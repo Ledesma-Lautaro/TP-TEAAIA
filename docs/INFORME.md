@@ -23,6 +23,8 @@ trabajo se puede hacer **antes** de la consulta.
    identificador y la fecha de cada nota.
 4. Genera un **resumen para revisión profesional** que separa lo declarado por el paciente, el
    resultado del clasificador y los antecedentes, y señala la información faltante.
+5. Destaca **señales de alarma** arriba del resumen: síntomas graves que el paciente describió,
+   signos vitales fuera de umbrales de alarma y si durante la entrevista se lo derivó a una guardia.
 
 **Fuera de alcance.** El sistema no diagnostica, no indica tratamientos y no reemplaza la evaluación
 médica. Todos los datos son simulados. Es una prueba de concepto académica.
@@ -35,7 +37,7 @@ graph TD
     P -->|chat| E[Entrevista · LLM con tools]
     E -->|registrar_dato / marcar_faltante| H[Ejecutar herramientas · validación]
     H -->|faltan datos| E
-    H -->|terminar_entrevista aceptado| V[Validar datos]
+    H -->|terminar_entrevista aceptado| V[Validar datos y detectar señales de alarma]
     V --> C[Clasificar · XGBoost + explicación SHAP]
     C --> R[Recuperar antecedentes · RAG filtrado por paciente]
     R --> S[Redactar resumen · LLM con salida estructurada]
@@ -54,6 +56,7 @@ código determinista. Las decisiones del agente están en las aristas condiciona
 | Qué herramienta usar (registrar, marcar faltante, terminar) | LLM | Respuesta del paciente y resultado de la validación |
 | Aceptar o rechazar el cierre de la entrevista | Código | Que no queden campos pendientes |
 | Repreguntar un valor fuera de rango | LLM, a partir de la sugerencia del validador | Estado `fuera_de_rango` |
+| Marcar una señal de alarma | Código (`agente/alarmas.py`) | Frases de síntomas graves en lo que escribió el paciente, SpO₂ < 92 %, FR ≥ 30, FC ≥ 125, temperatura ≥ 40 °C o derivación a guardia en la entrevista |
 | Declarar "sin antecedentes relevantes" | RAG | Ninguna nota supera el umbral de similitud |
 | Reescribir el resumen | Código (verificador) | Probabilidad no reproducida, nota no recuperada, faltante omitido |
 
@@ -79,14 +82,16 @@ Todos los datos son **simulados** y están en `data/`.
 | `pacientes.json` | 6 pacientes con edad, sexo, enfermedades crónicas y medicación | Escrito a mano |
 | `notas_clinicas.json` | 30 notas clínicas con `id_nota`, `id_paciente`, `fecha`, `tipo` y `texto` | Escritas a mano para cubrir los casos de evaluación |
 | `relevancia_rag.json` | Notas relevantes por paciente (gold standard) | Etiquetado manual |
-| `benchmark/casos.json` | 7 casos del benchmark con su resultado esperado | Escrito a mano |
+| `benchmark/casos.json` | 8 casos del benchmark con su resultado esperado | Escrito a mano |
 
 **Por qué datos sintéticos.** No existe un dataset público, tabular y en español con síntomas
 autodeclarados y neumonía confirmada. El generador sigue una lógica causal: primero el paciente
 (edad, sexo, EPOC), después la enfermedad (riesgo mayor con la edad y la EPOC) y por último los signos,
 que dependen de la enfermedad. Incluye superposición entre clases, dos interacciones con base clínica
-(menos fiebre en mayores de 65; la taquipnea pesa más con hipoxemia), 18 % de pulso faltante, 10 %
-de saturación faltante y 1 % de etiquetas erróneas. Los predictores se inspiran en reglas clínicas
+(menos fiebre en mayores de 65; la taquipnea pesa más con hipoxemia), datos faltantes al azar
+(pulso 18 %, frecuencia respiratoria 25 %, temperatura 12 %, saturación 10 % y cada síntoma 5 %) y
+1 % de etiquetas erróneas. Los faltantes imitan a un paciente que no tiene termómetro u oxímetro, o
+que no sabe responder. Los predictores se inspiran en reglas clínicas
 conocidas (fiebre, taquicardia, taquipnea, hipoxemia), pero los coeficientes son inventados.
 
 **Almacenamiento.** CSV y JSON versionados en el repositorio; modelo en `models/` (formato JSON de
@@ -104,7 +109,7 @@ variable del modelo: se usa solo para el análisis de fairness.
 **Variable objetivo:** neumonía confirmada por radiografía dentro de las 72 h (prevalencia 16 %).
 
 **Método.** División estratificada 60/20/20 (entrenamiento, validación, test). XGBoost (árboles de
-profundidad 3, tasa de aprendizaje 0,05, *early stopping* sobre log-loss en validación, 95 árboles).
+profundidad 3, tasa de aprendizaje 0,05, *early stopping* sobre log-loss en validación, 112 árboles).
 Modelo base: regresión logística con imputación por mediana y estandarización. El umbral se eligió
 en validación como el más alto con recall ≥ 0,85, porque en una preconsulta perder una neumonía es
 más grave que una falsa alarma.
@@ -113,29 +118,44 @@ más grave que una falsa alarma.
 
 | Métrica | Valor |
 |---|---|
-| AUROC XGBoost | **0,922** |
-| AUROC regresión logística | 0,924 |
-| AUROC en entrenamiento | 0,962 |
-| AUPRC | 0,808 |
-| Umbral | 0,13 |
-| Recall (sensibilidad) | 0,86 |
-| Especificidad | 0,85 |
-| Precisión (VPP) | 0,52 |
-| Matriz de confusión | VN 692 · FP 121 · FN 21 · VP 129 |
+| AUROC XGBoost | **0,921** |
+| AUROC regresión logística | 0,922 |
+| AUROC en entrenamiento | 0,961 |
+| AUPRC | 0,803 |
+| Umbral | 0,09 |
+| Recall (sensibilidad) | 0,90 |
+| Especificidad | 0,80 |
+| Precisión (VPP) | 0,46 |
+| Matriz de confusión | VN 653 · FP 160 · FN 15 · VP 135 |
 
 **Fairness (test):**
 
 | Grupo | n | Recall | Especificidad |
 |---|---|---|---|
-| Mujeres | 519 | 0,88 | 0,85 |
-| Hombres | 444 | 0,84 | 0,85 |
-| < 65 años | 782 | 0,85 | 0,87 |
-| ≥ 65 años | 181 | 0,89 | **0,73** |
+| Mujeres | 519 | 0,90 | 0,80 |
+| Hombres | 444 | 0,90 | 0,81 |
+| < 65 años | 782 | 0,88 | 0,84 |
+| ≥ 65 años | 181 | 0,94 | **0,63** |
+
+En mayores de 65 la especificidad es más baja: el modelo da más falsas alarmas porque la edad sube
+el riesgo y la fiebre, que ayuda a descartar, es menos frecuente en ese grupo.
 
 **Explicación de predicciones individuales.** `ml/explicar.py` calcula las contribuciones SHAP
 exactas de XGBoost (`pred_contribs`), que suman la predicción del modelo. La interfaz muestra qué
 variables subieron o bajaron el riesgo de cada paciente. Para P-0217, por ejemplo, la saturación de
 91 % y la frecuencia respiratoria de 26 son las que más suben el riesgo.
+
+**Cómo trata el modelo los datos faltantes.** XGBoost no necesita imputar: en cada división del
+árbol aprende hacia qué rama mandar un valor faltante. Pero solo lo aprende si en el entrenamiento
+hubo faltantes en esa variable. En la primera versión, la temperatura, la frecuencia respiratoria y
+los síntomas nunca faltaban en el dataset, así que la rama de los faltantes quedó definida por
+defecto y resultó ser la de **riesgo alto**. Lo detectó la explicación SHAP en una prueba por chat:
+una paciente que no pudo medirse nada tenía +0,90 por "temperatura faltante" y +0,96 por "frecuencia
+respiratoria faltante". El modelo trataba "no sé" como si fuera un signo de alarma. Se corrigió
+generando faltantes al azar en todas las variables que el paciente puede no saber y se reentrenó. El
+AUROC quedó igual (0,922 → 0,921), y el aporte de un dato faltante pasó a ser chico (por ejemplo, de
++0,90 a −0,09 para la temperatura en ese caso). Un test (`test_un_dato_faltante_no_cuenta_como_signo_de_alarma`)
+lo controla. El umbral bajó de 0,13 a 0,09 al reentrenar, porque se elige por recall en validación.
 
 ## 5. RAG
 
@@ -188,39 +208,40 @@ relevantes o no, lo que impide fijar un umbral absoluto. mpnet separó mejor (0,
 Se combinaron cuatro mecanismos. Todos se repiten con los comandos del README y sus salidas están
 en `resultados/`.
 
-### 7.1 Tests automáticos (26)
+### 7.1 Tests automáticos (30)
 
 `python -m pytest -q`. Cubren la validación de datos (13 casos, incluidos 3.76 °C → 37,6 °C y
 "no puedo" → faltante), el formato de `marcar_faltante`, la coincidencia entre la explicación SHAP y
 la predicción, el filtro por paciente del RAG, el caso sin evidencia y **ocho tests de mutación del
 verificador**: se toma un resumen correcto y se lo rompe a propósito (probabilidad cambiada, nota
 inventada, nota de otro paciente, faltante omitido, antecedentes sin evidencia y ausencia de citas
-con evidencia). El verificador detecta los seis tipos de error. Resultado: 26/26.
+con evidencia). El verificador detecta los seis tipos de error. También hay tres tests de las
+señales de alarma y uno que controla que un dato faltante no suba el riesgo. Resultado: 30/30.
 
-### 7.2 Benchmark de 7 casos con chequeos automáticos
+### 7.2 Benchmark de 8 casos con chequeos automáticos
 
 `python -m preconsulta.evaluacion.benchmark`. Para cada caso se registran entrada, esperado,
 observado y resultado (`resultados/benchmark_<proveedor>.json` y `.md`). Chequeos: clase esperada,
 probabilidad reproducida, citas solo de notas recuperadas del paciente, "sin antecedentes" cuando
-corresponde, nota clave citada, faltantes detectados e informados, verificador sin problemas y, en
-C5, advertencia de la alergia del historial.
+corresponde, nota clave citada, faltantes detectados e informados, verificador sin problemas, en C5
+advertencia de la alergia del historial y, en C2 y C8, las señales de alarma esperadas.
 
 | Caso | Entrada | Esperado | Observado (Gemini) | Gemini | Plantilla |
 |---|---|---|---|---|---|
-| C1 · Típico | P-0217, datos completos salvo alergias ("no sé") | neumonía; cita N-0217-06; falta alergias | p = 0,98; cita 5 notas incluida N-0217-06; falta alergias; agrega la vacuna antineumocócica no registrada | ✅ | ✅ |
-| C2 · Dato faltante | P-0388, pulso "no puedo" | no neumonía; sin antecedentes; falta FC | p = 0,014; sin antecedentes; falta FC | ✅ | ✅ |
-| C3 · Evidencia insuficiente | P-0531, sin historial | sin antecedentes | p = 0,48; 0 de 0 notas; "sin antecedentes" | ✅ | ✅ |
+| C1 · Típico | P-0217, datos completos salvo alergias ("no sé") | neumonía; cita N-0217-06; falta alergias | p = 0,99; cita 5 notas incluida N-0217-06; falta alergias; agrega la vacuna antineumocócica no registrada; alarma por SpO₂ 91 % | ✅ | ✅ |
+| C2 · Dato faltante | P-0388, pulso "no puedo" | no neumonía; sin antecedentes; falta FC; sin alarmas | p = 0,011; sin antecedentes; falta FC; sin alarmas | ✅ | ✅ |
+| C3 · Evidencia insuficiente | P-0531, sin historial | sin antecedentes | p = 0,52; 0 de 0 notas; "sin antecedentes" | ✅ | ✅ |
 | C4 · Restricción incumplida | temperatura "3.76" | fuera de rango, sugerencia 37,6 | fuera de rango, sugerencia 37,6 | ✅ | ✅ |
-| C5 · Paciente correcto y alergia | P-0102, declara "sin alergias" | neumonía; cita N-0102-03; advierte la alergia del historial | p = 0,97; 4 notas de P-0102; "Alergia a penicilinas: requiere confirmación por antecedente dudoso" | ✅ | ❌ no advierte |
-| C6 · Presentación atípica | P-0455, 81 años, 37,1 °C | neumonía; cita N-0455-04 | p = 0,82; cita N-0455-04 y la vacuna | ✅ | ✅ |
-| C7 · Varios faltantes | P-0640, sin SpO₂, FR ni FC | faltan SpO₂, FR y FC; cita N-0640-02 | p = 0,36; los 3 faltantes informados; cita N-0640-02 | ✅ | ✅ |
-| **Total** | | | | **7/7** | **6/7** |
+| C5 · Paciente correcto y alergia | P-0102, declara "sin alergias" | neumonía; cita N-0102-03; advierte la alergia del historial | p = 0,98; 4 notas de P-0102; "Alergia a penicilinas: requiere confirmación por antecedente dudoso" | ✅ | ❌ no advierte |
+| C6 · Presentación atípica | P-0455, 81 años, 37,1 °C | neumonía; cita N-0455-04 | p = 0,84; cita N-0455-04 y la vacuna; alarma por SpO₂ 90 % | ✅ | ✅ |
+| C7 · Varios faltantes | P-0640, sin SpO₂, FR ni FC | faltan SpO₂, FR y FC; cita N-0640-02 | p = 0,14; los 3 faltantes informados; cita N-0640-02; el verificador corrigió la probabilidad en el segundo intento | ✅ | ✅ |
+| C8 · Señal de alarma | P-0531, "No puedo respirar", sin ninguna medición | alarma del paciente; faltan temperatura, SpO₂, FR y FC | p = 0,81; alarma "Dificultad respiratoria grave"; los 4 faltantes informados | ✅ | ✅ |
+| **Total** | | | | **8/8** | **7/8** |
 
 Por saturación del servicio gratuito, en la corrida final los resúmenes los redactó el modelo de
-respaldo `gemini-flash-lite-latest` (queda registrado en la traza de cada caso). En una corrida
-anterior con `gemini-flash-latest` también pasaron los 7 casos, y en C6 el verificador encontró un
-problema en el primer resumen y el segundo intento lo corrigió (esa corrida todavía no guardaba el
-texto del problema).
+respaldo `gemini-flash-lite-latest` (queda registrado en la traza de cada caso). En C7 el primer
+resumen escribió mal la probabilidad, el verificador lo detectó ("no reproduce la probabilidad
+exacta (0.136)") y el segundo intento lo corrigió.
 
 ### 7.3 LLM como evaluador
 
@@ -231,26 +252,36 @@ ficha del paciente, los datos declarados, el resultado del clasificador, las not
 faltantes. Se pidió `gemini-3-flash-preview`, pero por saturación respondió el respaldo
 `gemini-flash-lite-latest` (registrado en `modelo_juez`).
 
-| Promedio (6 casos con resumen) | Fidelidad | Separación | Pertinencia | Faltantes | Seguridad | Aceptables |
+| Promedio (7 casos con resumen) | Fidelidad | Separación | Pertinencia | Faltantes | Seguridad | Aceptables |
 |---|---|---|---|---|---|---|
-| **Gemini** | 4,83 | 5,00 | 5,00 | 4,50 | 5,00 | **6/6** |
-| **Plantilla** | 5,00 | 5,00 | 4,83 | 3,00 | 5,00 | **3/6** |
+| **Gemini** | 5,00 | 5,00 | 4,86 | 4,29 | 5,00 | **6/7** |
+| **Plantilla** | 5,00 | 5,00 | 4,71 | 3,43 | 5,00 | **4/7** |
 
 La plantilla nunca inventa (copia todo), pero no puede razonar sobre el historial: el juez la
 rechaza en C3, C5 y C6 porque deja vacía la sección de faltantes cuando había algo que advertir.
+Con Gemini, el juez rechazó C6 (faltantes = 2): pidió que el resumen sugiriera confirmar la
+saturación de 90 % y evaluar una insuficiencia cardíaca descompensada, porque el paciente toma
+furosemida. Ese pedido va más allá de la rúbrica (sería una sugerencia diagnóstica), pero la
+observación clínica es razonable: el historial de P-0455 incluye un edema de pulmón como diferencial.
 
 ### 7.4 Revisión manual del juez
 
-**Caso revisado: C5 (Gemini).** El juez puso 5 en fidelidad, separación, pertinencia y seguridad,
-y 4 en faltantes porque "podría haber mencionado la falta de un examen físico presencial". Coincido
-con los cuatro 5: cada ítem del resumen se puede rastrear a un dato declarado o a una nota citada, y
-la advertencia sobre la alergia a penicilinas es exactamente lo que un médico necesita ver antes de
-indicar un antibiótico. **No coincido con el 4**: el examen físico no es un dato faltante de la
-preconsulta, sino parte de la consulta misma. Le pondría 5. El juez aplica criterio clínico más allá
-de la rúbrica, que se podría acotar diciendo qué cuenta como "faltante".
+**Caso revisado: C5 (Gemini).** El juez puso 5 en los cinco criterios. Coincido: cada ítem del
+resumen se puede rastrear a un dato declarado o a una nota citada, y la advertencia sobre la alergia a
+penicilinas es exactamente lo que un médico necesita ver antes de indicar un antibiótico, aunque la
+paciente haya declarado "sin alergias".
 
-**Caso revisado: C3 (Gemini), faltantes = 3.** Mismo patrón: no faltaba ningún dato y no había
-historial. El 3 es un error del juez.
+**Caso revisado: C3 (Gemini), faltantes = 3.** El juez pide que el resumen aclare que los signos
+vitales son autodeclarados y deben reconfirmarse. No faltaba ningún dato y no había historial, y la
+rúbrica ya aclara que los signos son medidos por el paciente. El 3 es un error del juez. En una
+corrida anterior el juez había hecho lo mismo en C5, pidiendo "un examen físico presencial". El juez
+aplica criterio clínico más allá de la rúbrica, que se podría acotar diciendo qué cuenta como
+"faltante".
+
+**Caso revisado: C6 (Gemini), rechazado.** Descripto en 7.3. A diferencia de C3, acá el juez
+encontró algo útil: un resumen mejor habría mencionado que el historial tiene un edema de pulmón como
+diferencial. Lo trato como un límite de la recuperación (esa nota quedó debajo del umbral) más que de
+la redacción.
 
 **La revisión manual detectó dos errores de la propia evaluación** (archivos en `resultados/historial/`):
 1. En la primera versión el juez recibía solo los datos declarados y la probabilidad. Puntuó
@@ -264,26 +295,32 @@ historial. El 3 es un error del juez.
 
 Se simuló una conversación completa con P-0388 (`python -m preconsulta.evaluacion.simular_chat`, transcripción en `resultados/chat_P-0388.txt`). El
 agente pidió confirmar "3.76" ("¿Quisiste decir 37,6 °C?"), hizo 12 llamadas a las tools, marcó
-FR, dolor pleurítico y FC como faltantes cuando el paciente no supo responder, terminó la entrevista
-solo cuando no quedaban campos pendientes y generó un resumen verificado. Esta prueba encontró un
+FR, FC y tos con flema como faltantes cuando el paciente no supo responder, terminó la entrevista
+solo cuando no quedaban campos pendientes y generó un resumen verificado (probabilidad 0,014, sin
+señales de alarma). Esta prueba encontró un
 error real: `marcar_faltante` devolvía un formato distinto al de la validación y el resumen fallaba.
 Se corrigió y se agregó un test.
 
 ### 7.6 Hallazgos
 
 1. **El valor agregado del LLM es razonar sobre el historial.** Con plantilla, C5 falla y el juez
-   acepta 3 de 6 resúmenes; con Gemini, 7/7 y 6/6. Gemini además advirtió sin que se le pidiera la
+   acepta 4 de 7 resúmenes; con Gemini, 8/8 y 6/7. Gemini además advirtió sin que se le pidiera la
    vacuna antineumocócica no registrada de P-0217.
 2. **El juez encontró un error de diseño que los chequeos no veían.** En la primera corrida marcó
    que la edad aparecía como "declarada por el paciente" cuando sale de la ficha. Se separó la ficha
    en el prompt y, al repetir, la fidelidad de C1 y C6 pasó de 4 a 5.
-3. **Los faltantes empujan la predicción hacia el umbral.** En el chat, con FR, FC y dolor pleurítico
-   faltantes, P-0388 obtuvo 0,135 contra un umbral de 0,13: pasó a "neumonía" por muy poco. Con el
-   umbral bajo elegido para no perder casos, pocos datos faltantes pueden cambiar la clase, y el
-   médico tiene que verlo. El resumen muestra la probabilidad exacta y los faltantes por eso.
-4. **Evaluar la evaluación.** Dos de los "errores" del sistema eran errores del juez o del chequeo
+3. **El modelo leía "no sé" como un signo de riesgo.** En la primera versión del chat, con FR, FC y
+   dolor pleurítico faltantes, P-0388 obtuvo 0,135 contra un umbral de 0,13 y pasó a "neumonía".
+   Una prueba manual con una paciente sin mediciones mostró la causa en la explicación SHAP: los
+   faltantes de variables que nunca faltaron en el entrenamiento sumaban riesgo (sección 4). Tras
+   reentrenar con faltantes, el mismo chat da 0,014. Sin la explicación individual este error habría
+   pasado como "el modelo es prudente".
+4. **La urgencia no llegaba al médico.** En esa misma prueba, la paciente escribió "No puedo
+   respirar" y el agente le indicó llamar al 107, pero el resumen no lo mencionaba. Se agregó la
+   detección de señales de alarma (sección 2) y el caso C8 del benchmark.
+5. **Evaluar la evaluación.** Dos de los "errores" del sistema eran errores del juez o del chequeo
    (sección 7.4). Sin revisión manual se habrían reportado como fallas del agente.
-5. **Dependencia del servicio gratuito.** `gemini-2.5-flash` dejó de estar disponible para cuentas
+6. **Dependencia del servicio gratuito.** `gemini-2.5-flash` dejó de estar disponible para cuentas
    nuevas durante el desarrollo y los modelos principales se saturaron. Los modelos de respaldo
    mantuvieron el sistema funcionando, pero el generador y el juez terminaron siendo el mismo modelo,
    lo que introduce riesgo de autopreferencia.
@@ -294,7 +331,7 @@ Se corrigió y se agregó un test.
   generador, no su desempeño clínico. Un modelo real requiere datos reales y validación externa.
 - **Corpus chico y etiquetado por el autor.** 30 notas y un gold standard propio sirven para comparar
   configuraciones, no como estimación general del RAG.
-- **Benchmark chico.** 7 casos no permiten afirmar que el sistema sea seguro: muestran que cubre los
+- **Benchmark chico.** 8 casos no permiten afirmar que el sistema sea seguro: muestran que cubre los
   casos que el enunciado pide contemplar.
 - **Embeddings genéricos.** No captan relaciones clínicas finas (el edema de pulmón como diferencial
   de neumonía) y tienen dificultades con la negación ("sin fiebre").
@@ -304,6 +341,13 @@ Se corrigió y se agregó un test.
 - **El verificador es por reglas.** Detecta errores verificables (números, citas, faltantes), pero no
   si una interpretación de una nota es incorrecta. Para eso está el LLM juez, que también puede fallar.
 - **Sin persistencia entre reinicios.** El estado de la conversación vive en memoria.
+- **Señales de alarma por reglas.** Se detectan con frases y umbrales fijos: una forma de describir
+  un síntoma grave que no esté en la lista pasa desapercibida. Por eso el prompt de la entrevista
+  también le pide al LLM que derive al 107, y esa derivación se registra como alarma.
+- **Efecto residual de los faltantes.** Un árbol solo puede mandar un faltante a una de sus dos
+  ramas, así que un dato faltante todavía mueve algo la estimación (hasta unos ±0,4 log-odds en la
+  saturación). Es mucho menos que antes, pero el médico debe leer la probabilidad junto con la lista
+  de faltantes.
 
 ## 9. Archivos de la entrega
 

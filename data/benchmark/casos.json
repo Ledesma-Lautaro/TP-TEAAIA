@@ -13,7 +13,7 @@
     "tipo": "flujo",
     "id_paciente": "P-0388",
     "datos": {"motivo": "Tos seca y algo de fiebre desde hace 3 días", "temp": "37.6", "spo2": "97", "fr": "18", "fc": "no puedo", "tos_prod": "no", "disnea": "no", "pleur": "no", "epoc": "no", "medicacion": "Ninguna", "alergias": "Ninguna"},
-    "esperado": {"clase": "no neumonía", "sin_antecedentes": true, "notas_obligatorias": [], "faltantes": ["fc"]}
+    "esperado": {"clase": "no neumonía", "sin_antecedentes": true, "notas_obligatorias": [], "faltantes": ["fc"], "alarmas": []}
   },
   {
     "id": "C3",
@@ -55,5 +55,13 @@
     "id_paciente": "P-0640",
     "datos": {"motivo": "Tos y febrícula", "temp": "37.9", "spo2": "", "fr": "no sé", "fc": "no sé", "tos_prod": "sí", "disnea": "no", "pleur": "no", "epoc": "no", "medicacion": "Levotiroxina", "alergias": "Ninguna"},
     "esperado": {"sin_antecedentes": false, "notas_obligatorias": ["N-0640-02"], "faltantes": ["spo2", "fr", "fc"]}
+  },
+  {
+    "id": "C8",
+    "nombre": "Señal de alarma (no puede respirar, sin mediciones)",
+    "tipo": "flujo",
+    "id_paciente": "P-0531",
+    "datos": {"motivo": "No puedo respirar y tengo fiebre", "temp": "no sé", "spo2": "", "fr": "no sé", "fc": "no sé", "tos_prod": "sí", "disnea": "sí", "pleur": "sí", "epoc": "no", "medicacion": "Ninguna", "alergias": "Ninguna"},
+    "esperado": {"sin_antecedentes": true, "notas_obligatorias": [], "faltantes": ["temp", "spo2", "fr", "fc"], "alarmas": ["Paciente"]}
   }
 ]

@@ -12,7 +12,7 @@
       "EPOC diagnosticada: sí",
       "Medicación habitual: Tiotropio inhalado"
     ],
-    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.98, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.99, por encima del umbral 0.09 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
     "antecedentes": [
       {
         "id_nota": "N-0217-13",
@@ -58,7 +58,7 @@
       "Medicación habitual: Ninguna",
       "Alergias a medicamentos: Ninguna"
     ],
-    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.01, por debajo del umbral 0.13 (clase: no neumonía). Es una estimación de riesgo, no un diagnóstico.",
+    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.01, por debajo del umbral 0.09 (clase: no neumonía). Es una estimación de riesgo, no un diagnóstico.",
     "antecedentes": [],
     "sin_antecedentes_relevantes": true,
     "informacion_faltante": [
@@ -79,7 +79,7 @@
       "Medicación habitual: Ninguna",
       "Alergias a medicamentos: Ninguna"
     ],
-    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.48, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.52, por encima del umbral 0.09 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
     "antecedentes": [],
     "sin_antecedentes_relevantes": true,
     "informacion_faltante": []
@@ -98,7 +98,7 @@
       "Medicación habitual: Budesonida/formoterol",
       "Alergias a medicamentos: Ninguna"
     ],
-    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.97, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.98, por encima del umbral 0.09 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
     "antecedentes": [
       {
         "id_nota": "N-0102-04",
@@ -138,7 +138,7 @@
       "Medicación habitual: Furosemida, metformina, enalapril",
       "Alergias a medicamentos: Ninguna"
     ],
-    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.81, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.84, por encima del umbral 0.09 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
     "antecedentes": [
       {
         "id_nota": "N-0455-05",
@@ -165,7 +165,7 @@
       "Medicación habitual: Levotiroxina",
       "Alergias a medicamentos: Ninguna"
     ],
-    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.36, por encima del umbral 0.13 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.14, por encima del umbral 0.09 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
     "antecedentes": [
       {
         "id_nota": "N-0640-02",
@@ -175,6 +175,26 @@
     ],
     "sin_antecedentes_relevantes": false,
     "informacion_faltante": [
+      "Saturación de oxígeno (SpO₂): No se informó",
+      "Frecuencia respiratoria: El paciente respondió: «no sé»",
+      "Frecuencia cardíaca: El paciente respondió: «no sé»"
+    ]
+  },
+  "C8": {
+    "motivo": "No puedo respirar y tengo fiebre",
+    "declarado_por_paciente": [
+      "Tos con flema: sí",
+      "Falta de aire: sí",
+      "Dolor en el pecho al respirar: sí",
+      "EPOC diagnosticada: no",
+      "Medicación habitual: Ninguna",
+      "Alergias a medicamentos: Ninguna"
+    ],
+    "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.81, por encima del umbral 0.09 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
+    "antecedentes": [],
+    "sin_antecedentes_relevantes": true,
+    "informacion_faltante": [
+      "Temperatura: El paciente respondió: «no sé»",
       "Saturación de oxígeno (SpO₂): No se informó",
       "Frecuencia respiratoria: El paciente respondió: «no sé»",
       "Frecuencia cardíaca: El paciente respondió: «no sé»"

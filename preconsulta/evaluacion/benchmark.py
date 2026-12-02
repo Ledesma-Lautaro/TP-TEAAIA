@@ -46,6 +46,8 @@ def chequear_flujo(caso, grafo):
         "informa_faltantes": all(any(k in texto_faltante for k in PALABRAS_CLAVE.get(c, [c])) for c in esperado["faltantes"]),
         "verificador_sin_problemas": not estado.get("problemas_verificacion"),
     }
+    if "alarmas" in esperado:
+        chequeos["alarmas_esperadas"] = sorted(a["origen"] for a in estado.get("alarmas", [])) == sorted(esperado["alarmas"])
     if "clase" in esperado:
         chequeos["clase_esperada"] = prediccion["clase"] == esperado["clase"]
     for nombre, alternativas in esperado.get("menciona_en_faltantes", {}).items():
@@ -58,6 +60,7 @@ def chequear_flujo(caso, grafo):
         "notas_recuperadas": sorted(recuperadas),
         "notas_citadas": citadas,
         "faltantes": faltantes,
+        "alarmas": [a["texto"] for a in estado.get("alarmas", [])],
         "informacion_faltante": resumen["informacion_faltante"],
         "resultado_clasificador": resumen["resultado_clasificador"],
         "intentos_resumen": estado["intentos_resumen"],
@@ -124,7 +127,7 @@ def escribir_tabla(salida, ruta):
         if "estado" in o:
             observado = f"estado {o['estado']}, sugerencia {o['sugerencia']}"
         else:
-            observado = f"p={o['probabilidad']} ({o['clase']}); citadas {', '.join(o['notas_citadas']) or 'ninguna'}; faltantes {', '.join(o['faltantes']) or 'ninguno'}"
+            observado = f"p={o['probabilidad']} ({o['clase']}); citadas {', '.join(o['notas_citadas']) or 'ninguna'}; faltantes {', '.join(o['faltantes']) or 'ninguno'}; alarmas {len(o.get('alarmas', []))}"
         fallas = [k for k, v in f["chequeos"].items() if not v]
         resultado = "✅ OK" if not fallas else "❌ " + ", ".join(fallas)
         lineas.append(f"| {f['id']} · {f['nombre']} | {entrada} | {esperado} | {observado} | {resultado} |")

@@ -53,8 +53,8 @@ sistema usa el **modo plantilla**: el resumen se arma con una plantilla fija en 
 
 ## Preparar datos, modelo e índice
 
-El repositorio ya incluye el dataset, el modelo entrenado y las notas. El único paso obligatorio es
-construir el índice RAG:
+El repositorio ya incluye el dataset, el modelo entrenado y las notas. El índice RAG se construye
+solo la primera vez que se busca un antecedente, pero se puede generar de antemano:
 
 ```bash
 python -m preconsulta.rag.indexar
@@ -79,7 +79,8 @@ Hay tres pestañas: **Paciente**, **Médico** (el resumen) y **Cómo se generó*
 
 **Caso exitoso:** paciente **P-0217**, modo Formulario (los datos vienen precargados), botón
 "Enviar al médico". El resumen muestra una probabilidad alta, cita las notas de su neumonía de 2024
-y marca las alergias como dato faltante.
+y marca las alergias como dato faltante. Arriba del resumen aparece una señal de alarma por la
+saturación de 91 %.
 
 **Caso problemático:** paciente **P-0388**, modo Formulario. La temperatura viene cargada como `3.76`
 y la app avisa que está fuera de rango y sugiere 37,6 °C. Corregila a `37.6` y enviá. El resumen
@@ -92,9 +93,9 @@ sirve con cualquier paciente.
 ## Repetir la validación
 
 ```bash
-python -m pytest -q                          # 26 tests: validación, verificador, modelo y RAG
+python -m pytest -q                          # 30 tests: validación, alarmas, verificador, modelo y RAG
 python -m preconsulta.rag.evaluar            # precisión y recall de la recuperación
-python -m preconsulta.evaluacion.benchmark   # benchmark de 7 casos con el LLM configurado
+python -m preconsulta.evaluacion.benchmark   # benchmark de 8 casos con el LLM configurado
 python -m preconsulta.evaluacion.juez gemini # LLM como evaluador de los resúmenes (requiere clave)
 python -m preconsulta.evaluacion.simular_chat # entrevista por chat simulada con P-0388 (requiere clave)
 ```
