@@ -16,12 +16,14 @@ from preconsulta.agente.herramientas import (
     clasificar_neumonia,
     ficha_paciente,
 )
-from preconsulta.agente.llm import descripcion_llm, invocar, usa_plantilla
+from preconsulta.agente.llm import CuotaAgotadaError, descripcion_llm, invocar, usa_plantilla
 from preconsulta.agente.resumen import Resumen, resumen_plantilla, verificar_resumen
 from preconsulta.agente.validacion import BINARIAS, CAMPOS, ETIQUETAS, NUMERICAS, validar_dato
 from preconsulta.ml.explicar import explicar
 
 MAX_INTENTOS_RESUMEN = 2
+DESPEDIDA = "Gracias, ya tengo todo lo necesario. El médico va a revisar esta información antes de verte."
+MOTIVO_NO_INFORMADO = "No informado por el paciente"
 
 
 def _unir(a: dict, b: dict) -> dict:
@@ -100,6 +102,8 @@ def ejecutar_herramientas(estado: Estado):
             salida = {"error": f"Herramienta desconocida: {nombre}"}
         mensajes.append(ToolMessage(json.dumps(salida, ensure_ascii=False), tool_call_id=llamada["id"]))
 
+    if terminada and not ultimo.text:
+        mensajes.append(AIMessage(DESPEDIDA))
     return {"messages": mensajes, "validacion": validacion, "entrevista_terminada": terminada, "traza": traza}
 
 
@@ -156,12 +160,19 @@ def redactar_resumen(estado: Estado):
     )
     intentos = estado.get("intentos_resumen", 0) + 1
     proveedor, modelo = descripcion_llm()
+    motivo = validacion.get("motivo", {}).get("valor")
+    nota_modelo = ""
     if usa_plantilla():
-        motivo = validacion.get("motivo", {}).get("valor")
         resumen = resumen_plantilla(declarado, motivo, estado["prediccion"], antecedentes, faltantes)
     else:
-        resumen, modelo = invocar(lambda llm: llm.with_structured_output(Resumen), [SystemMessage(prompts.RESUMEN), HumanMessage(entrada)])
-    return {"resumen": resumen.model_dump(), "intentos_resumen": intentos, "traza": [f"Resumen redactado con {proveedor} ({modelo}), intento {intentos}."]}
+        try:
+            resumen, modelo = invocar(lambda llm: llm.with_structured_output(Resumen), [SystemMessage(prompts.RESUMEN), HumanMessage(entrada)])
+        except CuotaAgotadaError:
+            resumen = resumen_plantilla(declarado, motivo, estado["prediccion"], antecedentes, faltantes)
+            modelo, nota_modelo = "plantilla", " porque se agotó la cuota del LLM"
+    if validacion.get("motivo", {}).get("estado") != "ok":
+        resumen.motivo = MOTIVO_NO_INFORMADO
+    return {"resumen": resumen.model_dump(), "intentos_resumen": intentos, "traza": [f"Resumen redactado con {proveedor} ({modelo}){nota_modelo}, intento {intentos}."]}
 
 
 def verificar(estado: Estado):

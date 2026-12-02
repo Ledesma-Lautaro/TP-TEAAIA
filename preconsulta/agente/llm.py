@@ -17,6 +17,23 @@ class SinLLMError(RuntimeError):
     pass
 
 
+class CuotaAgotadaError(RuntimeError):
+    pass
+
+
+AGOTADOS_POR_HOY = set()
+
+
+def _sin_cuota(error):
+    texto = str(error)
+    return "RESOURCE_EXHAUSTED" in texto or "429" in texto or "rate limit" in texto.lower()
+
+
+def _cuota_diaria(error):
+    texto = str(error)
+    return _sin_cuota(error) and ("PerDay" in texto or "per day" in texto)
+
+
 def descripcion_llm():
     proveedor = os.getenv("LLM_PROVEEDOR") or (LLM_PROVEEDOR_POR_DEFECTO if os.getenv("GOOGLE_API_KEY") else "plantilla")
     modelo = os.getenv("LLM_MODELO") or LLM_MODELO_POR_DEFECTO[proveedor]
@@ -51,11 +68,17 @@ def crear_llm(modelo: str | None = None, temperatura: float = 0.0):
 
 def invocar(armar, mensajes):
     errores = []
-    for modelo in modelos_candidatos():
+    candidatos = [m for m in modelos_candidatos() if m not in AGOTADOS_POR_HOY] or modelos_candidatos()[-1:]
+    for modelo in candidatos:
         try:
             return armar(crear_llm(modelo)).invoke(mensajes), modelo
         except SinLLMError:
             raise
         except Exception as error:
-            errores.append(f"{modelo}: {str(error)[:160]}")
-    raise RuntimeError("Ningún modelo respondió. " + " | ".join(errores))
+            if _cuota_diaria(error):
+                AGOTADOS_POR_HOY.add(modelo)
+            errores.append((modelo, error))
+    detalle = " | ".join(f"{modelo}: {str(error)[:300]}" for modelo, error in errores)
+    if all(_sin_cuota(error) for _, error in errores):
+        raise CuotaAgotadaError(detalle)
+    raise RuntimeError("Ningún modelo respondió. " + detalle)

@@ -51,6 +51,11 @@ Editá `.env` y poné tu clave en `GOOGLE_API_KEY` (se saca gratis en
 https://aistudio.google.com/apikey). El archivo `.env` está en `.gitignore`. Si no ponés clave, el
 sistema usa el **modo plantilla**: el resumen se arma con una plantilla fija en lugar del LLM.
 
+La cuota gratuita de Gemini es chica: algunos modelos permiten unos 20 pedidos por día y una
+entrevista por chat usa unos 15. Cuando un modelo se queda sin cuota diaria, el sistema pasa al
+siguiente modelo de respaldo y no lo vuelve a intentar hasta reiniciar la app. Si ninguno tiene
+cuota, el chat pide esperar un minuto y el formulario arma el resumen con la plantilla.
+
 ## Preparar datos, modelo e índice
 
 El repositorio ya incluye el dataset, el modelo entrenado y las notas. El índice RAG se construye

@@ -6,7 +6,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from preconsulta.agente.grafo import construir_grafo, desde_formulario
 from preconsulta.agente.herramientas import CAMPOS_ENTREVISTA, ficha_paciente
-from preconsulta.agente.llm import descripcion_llm, modelos_candidatos, usa_plantilla
+from preconsulta.agente.llm import CuotaAgotadaError, descripcion_llm, modelos_candidatos, usa_plantilla
 from preconsulta.agente.validacion import BINARIAS, ETIQUETAS, validar_dato
 from preconsulta.config import RUTA_CASOS, RUTA_METRICAS, RUTA_PACIENTES, VARIABLES
 
@@ -53,20 +53,28 @@ def config():
 
 def ejecutar(entrada):
     st.session_state.error = None
+    st.session_state.detalle_error = None
     try:
         with st.spinner("El agente está trabajando…"):
             st.session_state.resultado = grafo().invoke(entrada, config())
+    except CuotaAgotadaError as error:
+        st.session_state.error = ("Se agotó por ahora la cuota gratuita de Gemini. Esperá un minuto y volvé a enviar "
+                                  "tu respuesta. El modo Formulario sigue funcionando: sin cuota, el resumen se arma con la plantilla.")
+        st.session_state.detalle_error = str(error)
     except Exception as error:
         st.session_state.error = (
-            f"El agente no pudo responder: {error}\n\n"
-            "Revisá la terminal donde corre Streamlit para ver el detalle, y que el archivo .env "
-            "(en la carpeta del proyecto, junto a app.py) tenga GOOGLE_API_KEY=tu-clave."
+            "El agente no pudo responder. Revisá la terminal donde corre Streamlit para ver el detalle, y que el "
+            "archivo .env (en la carpeta del proyecto, junto a app.py) tenga GOOGLE_API_KEY=tu-clave."
         )
+        st.session_state.detalle_error = str(error)
 
 
 def mostrar_error():
     if st.session_state.get("error"):
         st.error(st.session_state.error)
+        if st.session_state.get("detalle_error"):
+            with st.expander("Detalle técnico"):
+                st.code(st.session_state.detalle_error, language=None)
 
 
 pacientes = json.loads(RUTA_PACIENTES.read_text(encoding="utf-8"))
