@@ -140,6 +140,8 @@ with tab_medico:
     else:
         p = resultado["prediccion"]
         st.subheader(f"Resumen de preconsulta · {ficha['nombre']} ({id_paciente})")
+        if resultado.get("alarmas"):
+            st.error("**⚠️ Señales de alarma: priorizar la atención**\n\n" + "\n".join(f"- **{a['origen']}:** {a['texto']}" for a in resultado["alarmas"]))
         st.markdown(f"**Motivo:** {resumen['motivo']}")
         c1, c2, c3 = st.columns(3)
         c1.metric("Probabilidad de neumonía", f"{p['probabilidad']:.2f}", help="Estimación del clasificador, no es un diagnóstico")
@@ -154,7 +156,7 @@ with tab_medico:
         if resultado.get("explicacion"):
             with st.expander("¿Qué variables pesaron más en esta predicción?"):
                 e = resultado["explicacion"]
-                st.caption(f"Partiendo del riesgo promedio ({e['probabilidad_base']:.2f}), cada variable sube o baja la estimación. Valores en log-odds (contribuciones SHAP de XGBoost).")
+                st.caption(f"Partiendo del riesgo promedio ({e['probabilidad_base']:.2f}), cada variable sube o baja la estimación. Valores en log-odds (contribuciones SHAP de XGBoost). Un dato faltante aporta poco porque el modelo se entrenó con datos faltantes.")
                 st.bar_chart({a["etiqueta"]: a["aporte_logodds"] for a in e["todos"] if a["aporte_logodds"] != 0}, horizontal=True)
                 for a in e["principales"]:
                     st.markdown(f"- **{a['etiqueta']}** = {a['valor'] if a['valor'] is not None else 'faltante'}: {a['efecto']} ({a['aporte_logodds']:+.2f})")

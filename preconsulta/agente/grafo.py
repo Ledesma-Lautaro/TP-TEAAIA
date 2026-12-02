@@ -8,6 +8,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 
 from preconsulta.agente import prompts
+from preconsulta.agente.alarmas import detectar_alarmas
 from preconsulta.agente.herramientas import (
     CAMPOS_ENTREVISTA,
     HERRAMIENTAS_ENTREVISTA,
@@ -31,6 +32,7 @@ class Estado(TypedDict, total=False):
     messages: Annotated[list, add_messages]
     id_paciente: str
     validacion: Annotated[dict, _unir]
+    alarmas: list
     entrevista_terminada: bool
     prediccion: dict
     explicacion: dict
@@ -109,7 +111,10 @@ def validar(estado: Estado):
             validacion[campo] = {"campo": campo, "etiqueta": ETIQUETAS[campo], "estado": "faltante", "valor": None,
                                  "mensaje": previo["mensaje"] if previo else "No se informó"}
     faltantes = [c for c, v in validacion.items() if v["estado"] == "faltante"]
-    return {"validacion": validacion, "traza": [f"Validación final: {len(faltantes)} dato(s) faltante(s): {', '.join(faltantes) or 'ninguno'}."]}
+    alarmas = detectar_alarmas(validacion, estado.get("messages"))
+    traza = [f"Validación final: {len(faltantes)} dato(s) faltante(s): {', '.join(faltantes) or 'ninguno'}."]
+    traza.append(f"Señales de alarma: {' | '.join(a['texto'] for a in alarmas)}" if alarmas else "Señales de alarma: ninguna.")
+    return {"validacion": validacion, "alarmas": alarmas, "traza": traza}
 
 
 def clasificar(estado: Estado):
