@@ -42,7 +42,7 @@ def _a_numero(valor):
 
 def _sugerir_correccion(campo, numero):
     minimo, maximo = VARIABLES[campo][2], VARIABLES[campo][3]
-    if campo == "temp" and 86 <= numero <= 113:
+    if campo == "temp" and minimo <= round((numero - 32) * 5 / 9, 1) <= maximo:
         return round((numero - 32) * 5 / 9, 1)
     for factor in (10, 0.1, 100, 0.01):
         candidato = round(numero * factor, 1)

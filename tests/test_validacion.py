@@ -14,6 +14,7 @@ from preconsulta.agente.validacion import validar_dato
         ("fc", "No lo puedo medir", "faltante", None),
         ("temp", "no tengo termómetro", "faltante", None),
         ("temp", "98.6", "fuera_de_rango", 37.0),
+        ("temp", "86", "fuera_de_rango", None),
         ("temp", "38 y medio", "ok", 38.5),
         ("fc", "80-90", "invalido", None),
         ("fc", "", "faltante", None),
