@@ -1,3 +1,4 @@
+import pytest
 from langchain_core.messages import AIMessage, HumanMessage
 
 from preconsulta.agente.alarmas import detectar_alarmas
@@ -26,3 +27,14 @@ def test_detecta_signos_vitales_de_alarma():
 
 def test_consulta_leve_sin_alarmas():
     assert detectar_alarmas(_validacion(motivo="Tos seca desde hace 3 días", spo2="97", fr="18", temp="37.6")) == []
+
+
+@pytest.mark.parametrize("motivo", ["Tos seca. No tengo dolor de pecho intenso ni me desmayé", "No estoy confundido",
+                                    "Perdón por la confusión", "Sin dolor de pecho fuerte"])
+def test_sintomas_negados_no_son_alarma(motivo):
+    assert detectar_alarmas(_validacion(motivo=motivo)) == []
+
+
+def test_negacion_de_otra_frase_no_oculta_la_alarma():
+    alarmas = detectar_alarmas(_validacion(motivo="No puedo dormir y me ahogo"), [HumanMessage("No"), HumanMessage("Me ahogo")])
+    assert [a["origen"] for a in alarmas] == ["Paciente"]
