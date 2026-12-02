@@ -86,9 +86,11 @@ saturación de 91 %.
 y la app avisa que está fuera de rango y sugiere 37,6 °C. Corregila a `37.6` y enviá. El resumen
 indica que **no hay antecedentes relevantes** y que **falta la frecuencia cardíaca**.
 
-**Otros casos:** P-0531 no tiene historial, P-0455 es una neumonía sin fiebre en un adulto mayor y
-P-0102 tiene una posible alergia a amoxicilina en el historial. El modo **Chat** (requiere clave)
-sirve con cualquier paciente.
+**Otros casos:** los seis pacientes vienen precargados en el formulario con los datos de los casos
+del benchmark (`data/benchmark/casos.json`). P-0531 no tiene historial, P-0455 es una neumonía sin
+fiebre en un adulto mayor, P-0102 tiene una posible alergia a amoxicilina en el historial y P-0640
+no tiene oxímetro ni mediciones de pulso y respiración. El modo **Chat** (requiere clave) sirve con
+cualquier paciente.
 
 ## Repetir la validación
 

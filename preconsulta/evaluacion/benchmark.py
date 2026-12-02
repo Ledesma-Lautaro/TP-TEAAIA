@@ -7,7 +7,7 @@ from preconsulta.agente.grafo import construir_grafo, desde_formulario
 from preconsulta.agente.llm import descripcion_llm
 from preconsulta.agente.resumen import PALABRAS_CLAVE, formatos_probabilidad
 from preconsulta.agente.validacion import validar_dato
-from preconsulta.config import DIR_DATOS, RAIZ
+from preconsulta.config import RAIZ, RUTA_CASOS
 
 DIR_RESULTADOS = RAIZ / "resultados"
 
@@ -72,7 +72,7 @@ def chequear_flujo(caso, grafo):
 
 
 def correr():
-    casos = json.loads((DIR_DATOS / "benchmark" / "casos.json").read_text(encoding="utf-8"))
+    casos = json.loads(RUTA_CASOS.read_text(encoding="utf-8"))
     proveedor, modelo = descripcion_llm()
     grafo = construir_grafo()
     filas, estados = [], {}

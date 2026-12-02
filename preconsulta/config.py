@@ -26,6 +26,7 @@ OBJETIVO = "neumonia"
 
 RUTA_PACIENTES = DIR_DATOS / "pacientes.json"
 RUTA_NOTAS = DIR_DATOS / "notas_clinicas.json"
+RUTA_CASOS = DIR_DATOS / "benchmark" / "casos.json"
 DIR_CHROMA = RAIZ / "chroma_db"
 COLECCION_NOTAS = "notas_clinicas"
 MODELO_EMBEDDINGS = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"

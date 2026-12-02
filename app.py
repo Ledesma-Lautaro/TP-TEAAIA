@@ -8,7 +8,7 @@ from preconsulta.agente.grafo import construir_grafo, desde_formulario
 from preconsulta.agente.herramientas import CAMPOS_ENTREVISTA, ficha_paciente
 from preconsulta.agente.llm import descripcion_llm, usa_plantilla
 from preconsulta.agente.validacion import BINARIAS, ETIQUETAS, validar_dato
-from preconsulta.config import RUTA_METRICAS, RUTA_PACIENTES, VARIABLES
+from preconsulta.config import RUTA_CASOS, RUTA_METRICAS, RUTA_PACIENTES, VARIABLES
 
 st.set_page_config(page_title="Preconsulta Neumonía", page_icon="🫁", layout="wide")
 
@@ -16,12 +16,20 @@ SALUDO = "Hola. Te hago unas preguntas para que el equipo médico tenga tu infor
 
 COLORES = {"Paciente": "#9A6400", "Clasificador": "#6B45A8", "Historial": "#1B7A6A", "Falta": "#B3261E"}
 
-CASOS_DEMO = {
-    "P-0217": dict(motivo="Tos con flema y fiebre desde hace 5 días", temp="38.9", spo2="91", fr="26", fc="104",
-                   tos_prod=True, disnea=True, pleur=True, epoc=True, medicacion="Tiotropio inhalado", alergias="no sé"),
-    "P-0388": dict(motivo="Tos seca y algo de fiebre desde hace 3 días", temp="3.76", spo2="97", fr="18", fc="",
-                   tos_prod=False, disnea=False, pleur=False, epoc=False, medicacion="Ninguna", alergias="Ninguna"),
-}
+
+def casos_demo():
+    demo = {}
+    for caso in json.loads(RUTA_CASOS.read_text(encoding="utf-8")):
+        if caso["tipo"] == "flujo" and caso["id_paciente"] not in demo:
+            datos = dict(caso["datos"])
+            for campo in BINARIAS:
+                datos[campo] = datos[campo] == "sí"
+            demo[caso["id_paciente"]] = datos
+    demo["P-0388"] |= {"temp": "3.76", "fc": ""}
+    return demo
+
+
+CASOS_DEMO = casos_demo()
 
 
 @st.cache_resource
