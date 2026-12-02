@@ -19,6 +19,7 @@ from preconsulta.agente.herramientas import (
 from preconsulta.agente.llm import CuotaAgotadaError, descripcion_llm, invocar, usa_plantilla
 from preconsulta.agente.resumen import Resumen, resumen_plantilla, verificar_resumen
 from preconsulta.agente.validacion import BINARIAS, CAMPOS, ETIQUETAS, NUMERICAS, validar_dato
+from preconsulta.config import VARIABLES
 from preconsulta.ml.explicar import explicar
 
 MAX_INTENTOS_RESUMEN = 2
@@ -125,7 +126,7 @@ def clasificar(estado: Estado):
     datos = {c: v["valor"] for c, v in estado["validacion"].items() if v["estado"] == "ok"}
     prediccion = clasificar_neumonia.invoke({"datos": datos})
     explicacion = explicar({c: datos.get(c) for c in NUMERICAS + BINARIAS})
-    return {"prediccion": prediccion, "explicacion": explicacion, "traza": [f"Clasificador: probabilidad {prediccion['probabilidad']} (umbral {prediccion['umbral']}) → {prediccion['clase']}."]}
+    return {"prediccion": prediccion, "explicacion": explicacion, "traza": [f"Clasificador: probabilidad {prediccion['probabilidad']} (umbral {prediccion['umbral']}) → {'sobre' if prediccion['clase'] == 'neumonía' else 'bajo'} el umbral (clase {prediccion['clase']})."]}
 
 
 def recuperar(estado: Estado):
@@ -145,6 +146,9 @@ def redactar_resumen(estado: Estado):
     for c in BINARIAS:
         if c in validacion and validacion[c]["estado"] == "ok":
             declarado[ETIQUETAS[c]] = "sí" if validacion[c]["valor"] else "no"
+    for c in ["temp", "spo2", "fr", "fc"]:
+        if c in validacion and validacion[c]["estado"] == "ok":
+            declarado[ETIQUETAS[c]] = f"{validacion[c]['valor']:g} {VARIABLES[c][1]}"
     faltantes = [f"{validacion[c]['etiqueta']}: {validacion[c]['mensaje']}" for c in _faltantes(estado)]
     problemas = estado.get("problemas_verificacion") or []
     entrada = prompts.RESUMEN_ENTRADA.format(

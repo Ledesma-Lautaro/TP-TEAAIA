@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-02T18:22:59",
+  "fecha": "2026-12-02T19:20:29",
   "proveedor": "plantilla",
   "modelo": "resumen por plantilla, sin LLM",
   "modelos_que_respondieron": [
@@ -67,12 +67,12 @@
         "resultado_clasificador": "El clasificador estima una probabilidad de neumonía de 0.99, por encima del umbral 0.09 (clase: neumonía). Es una estimación de riesgo, no un diagnóstico.",
         "intentos_resumen": 1,
         "problemas_verificacion": [],
-        "segundos": 6.2,
+        "segundos": 7.0,
         "traza": [
           "Paciente P-0217 cargado desde la ficha (edad 67).",
           "Validación final: 1 dato(s) faltante(s): alergias.",
           "Señales de alarma: Saturación de oxígeno de 91 %, por debajo de 92 %",
-          "Clasificador: probabilidad 0.988 (umbral 0.09) → neumonía.",
+          "Clasificador: probabilidad 0.988 (umbral 0.09) → sobre el umbral (clase neumonía).",
           "RAG: 5 de 14 notas superaron el umbral (N-0217-13, N-0217-11, N-0217-07, N-0217-06, N-0217-02).",
           "Resumen redactado con plantilla (resumen por plantilla, sin LLM), intento 1.",
           "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
@@ -139,7 +139,7 @@
           "Paciente P-0388 cargado desde la ficha (edad 34).",
           "Validación final: 1 dato(s) faltante(s): fc.",
           "Señales de alarma: ninguna.",
-          "Clasificador: probabilidad 0.011 (umbral 0.09) → no neumonía.",
+          "Clasificador: probabilidad 0.011 (umbral 0.09) → bajo el umbral (clase no neumonía).",
           "RAG: 0 de 3 notas superaron el umbral (ninguna).",
           "Resumen redactado con plantilla (resumen por plantilla, sin LLM), intento 1.",
           "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
@@ -199,7 +199,7 @@
           "Paciente P-0531 cargado desde la ficha (edad 45).",
           "Validación final: 0 dato(s) faltante(s): ninguno.",
           "Señales de alarma: ninguna.",
-          "Clasificador: probabilidad 0.516 (umbral 0.09) → neumonía.",
+          "Clasificador: probabilidad 0.516 (umbral 0.09) → sobre el umbral (clase neumonía).",
           "RAG: 0 de 0 notas superaron el umbral (ninguna).",
           "Resumen redactado con plantilla (resumen por plantilla, sin LLM), intento 1.",
           "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
@@ -300,7 +300,7 @@
           "Paciente P-0102 cargado desde la ficha (edad 29).",
           "Validación final: 0 dato(s) faltante(s): ninguno.",
           "Señales de alarma: ninguna.",
-          "Clasificador: probabilidad 0.979 (umbral 0.09) → neumonía.",
+          "Clasificador: probabilidad 0.979 (umbral 0.09) → sobre el umbral (clase neumonía).",
           "RAG: 4 de 5 notas superaron el umbral (N-0102-04, N-0102-03, N-0102-02, N-0102-01).",
           "Resumen redactado con plantilla (resumen por plantilla, sin LLM), intento 1.",
           "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
@@ -371,7 +371,7 @@
           "Paciente P-0455 cargado desde la ficha (edad 81).",
           "Validación final: 0 dato(s) faltante(s): ninguno.",
           "Señales de alarma: Saturación de oxígeno de 90 %, por debajo de 92 %",
-          "Clasificador: probabilidad 0.838 (umbral 0.09) → neumonía.",
+          "Clasificador: probabilidad 0.838 (umbral 0.09) → sobre el umbral (clase neumonía).",
           "RAG: 2 de 5 notas superaron el umbral (N-0455-05, N-0455-04).",
           "Resumen redactado con plantilla (resumen por plantilla, sin LLM), intento 1.",
           "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
@@ -448,7 +448,7 @@
           "Paciente P-0640 cargado desde la ficha (edad 58).",
           "Validación final: 3 dato(s) faltante(s): spo2, fr, fc.",
           "Señales de alarma: ninguna.",
-          "Clasificador: probabilidad 0.136 (umbral 0.09) → neumonía.",
+          "Clasificador: probabilidad 0.136 (umbral 0.09) → sobre el umbral (clase neumonía).",
           "RAG: 1 de 3 notas superaron el umbral (N-0640-02).",
           "Resumen redactado con plantilla (resumen por plantilla, sin LLM), intento 1.",
           "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."
@@ -526,7 +526,7 @@
           "Paciente P-0531 cargado desde la ficha (edad 45).",
           "Validación final: 4 dato(s) faltante(s): temp, spo2, fr, fc.",
           "Señales de alarma: Dificultad respiratoria grave: el paciente lo describió con sus palabras.",
-          "Clasificador: probabilidad 0.814 (umbral 0.09) → neumonía.",
+          "Clasificador: probabilidad 0.814 (umbral 0.09) → sobre el umbral (clase neumonía).",
           "RAG: 0 de 0 notas superaron el umbral (ninguna).",
           "Resumen redactado con plantilla (resumen por plantilla, sin LLM), intento 1.",
           "Verificación: el resumen reproduce el clasificador, cita solo notas del paciente e incluye los faltantes."

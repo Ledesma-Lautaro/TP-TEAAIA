@@ -1,6 +1,6 @@
 # Benchmark · plantilla (resumen por plantilla, sin LLM)
 
-Fecha: 2026-12-02T18:22:59 · Resultado: **7/8 casos OK**
+Fecha: 2026-12-02T19:20:29 · Resultado: **7/8 casos OK**
 
 Modelos que redactaron los resúmenes: resumen por plantilla, sin LLM
 

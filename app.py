@@ -203,7 +203,7 @@ with tab_traza:
         for paso in resultado["traza"]:
             st.markdown(f"- {paso}")
         st.markdown("#### Validación de datos")
-        st.dataframe([{"Dato": v["etiqueta"], "Estado": v["estado"], "Valor": "" if v["valor"] is None else str(v["valor"]), "Nota": v["mensaje"]} for v in resultado["validacion"].values()],
+        st.dataframe([{"Dato": v["etiqueta"], "Estado": v["estado"], "Valor": "" if v["valor"] is None else ("sí" if v["valor"] else "no") if v["campo"] in BINARIAS else f"{v['valor']:g}" if isinstance(v["valor"], float) else str(v["valor"]), "Nota": v["mensaje"]} for v in resultado["validacion"].values()],
                      hide_index=True, width="stretch")
         if resultado.get("antecedentes"):
             a = resultado["antecedentes"]

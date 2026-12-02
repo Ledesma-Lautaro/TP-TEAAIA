@@ -2,10 +2,10 @@
   "C1": {
     "motivo": "Tos con flema y fiebre desde hace 5 días",
     "declarado_por_paciente": [
-      "Temperatura: 38.9",
-      "Saturación de oxígeno (SpO₂): 91.0",
-      "Frecuencia respiratoria: 26.0",
-      "Frecuencia cardíaca: 104.0",
+      "Temperatura: 38.9 °C",
+      "Saturación de oxígeno (SpO₂): 91 %",
+      "Frecuencia respiratoria: 26 resp/min",
+      "Frecuencia cardíaca: 104 lat/min",
       "Tos con flema: sí",
       "Falta de aire: sí",
       "Dolor en el pecho al respirar: sí",
@@ -48,9 +48,9 @@
   "C2": {
     "motivo": "Tos seca y algo de fiebre desde hace 3 días",
     "declarado_por_paciente": [
-      "Temperatura: 37.6",
-      "Saturación de oxígeno (SpO₂): 97.0",
-      "Frecuencia respiratoria: 18.0",
+      "Temperatura: 37.6 °C",
+      "Saturación de oxígeno (SpO₂): 97 %",
+      "Frecuencia respiratoria: 18 resp/min",
       "Tos con flema: no",
       "Falta de aire: no",
       "Dolor en el pecho al respirar: no",
@@ -68,10 +68,10 @@
   "C3": {
     "motivo": "Fiebre y tos desde ayer",
     "declarado_por_paciente": [
-      "Temperatura: 38.4",
-      "Saturación de oxígeno (SpO₂): 95.0",
-      "Frecuencia respiratoria: 20.0",
-      "Frecuencia cardíaca: 96.0",
+      "Temperatura: 38.4 °C",
+      "Saturación de oxígeno (SpO₂): 95 %",
+      "Frecuencia respiratoria: 20 resp/min",
+      "Frecuencia cardíaca: 96 lat/min",
       "Tos con flema: sí",
       "Falta de aire: no",
       "Dolor en el pecho al respirar: no",
@@ -87,10 +87,10 @@
   "C5": {
     "motivo": "Fiebre alta, tos con flema y dolor de costado",
     "declarado_por_paciente": [
-      "Temperatura: 39.2",
-      "Saturación de oxígeno (SpO₂): 93.0",
-      "Frecuencia respiratoria: 24.0",
-      "Frecuencia cardíaca: 112.0",
+      "Temperatura: 39.2 °C",
+      "Saturación de oxígeno (SpO₂): 93 %",
+      "Frecuencia respiratoria: 24 resp/min",
+      "Frecuencia cardíaca: 112 lat/min",
       "Tos con flema: sí",
       "Falta de aire: sí",
       "Dolor en el pecho al respirar: sí",
@@ -127,10 +127,10 @@
   "C6": {
     "motivo": "Decaimiento y algo de falta de aire",
     "declarado_por_paciente": [
-      "Temperatura: 37.1",
-      "Saturación de oxígeno (SpO₂): 90.0",
-      "Frecuencia respiratoria: 25.0",
-      "Frecuencia cardíaca: 98.0",
+      "Temperatura: 37.1 °C",
+      "Saturación de oxígeno (SpO₂): 90 %",
+      "Frecuencia respiratoria: 25 resp/min",
+      "Frecuencia cardíaca: 98 lat/min",
       "Tos con flema: no",
       "Falta de aire: sí",
       "Dolor en el pecho al respirar: no",
@@ -157,7 +157,7 @@
   "C7": {
     "motivo": "Tos y febrícula",
     "declarado_por_paciente": [
-      "Temperatura: 37.9",
+      "Temperatura: 37.9 °C",
       "Tos con flema: sí",
       "Falta de aire: no",
       "Dolor en el pecho al respirar: no",
