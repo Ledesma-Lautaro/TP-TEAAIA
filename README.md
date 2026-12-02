@@ -95,7 +95,7 @@ cualquier paciente.
 ## Repetir la validación
 
 ```bash
-python -m pytest -q                          # 30 tests: validación, alarmas, verificador, modelo y RAG
+python -m pytest -q                          # 40 tests: validación, alarmas, verificador, modelo y RAG
 python -m preconsulta.rag.evaluar            # precisión y recall de la recuperación
 python -m preconsulta.evaluacion.benchmark   # benchmark de 8 casos con el LLM configurado
 python -m preconsulta.evaluacion.juez gemini # LLM como evaluador de los resúmenes (requiere clave)

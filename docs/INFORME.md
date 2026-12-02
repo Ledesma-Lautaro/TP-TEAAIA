@@ -208,15 +208,16 @@ relevantes o no, lo que impide fijar un umbral absoluto. mpnet separó mejor (0,
 Se combinaron cuatro mecanismos. Todos se repiten con los comandos del README y sus salidas están
 en `resultados/`.
 
-### 7.1 Tests automáticos (30)
+### 7.1 Tests automáticos (40)
 
-`python -m pytest -q`. Cubren la validación de datos (13 casos, incluidos 3.76 °C → 37,6 °C y
-"no puedo" → faltante), el formato de `marcar_faltante`, la coincidencia entre la explicación SHAP y
+`python -m pytest -q`. Cubren la validación de datos (18 casos, incluidos 3.76 °C → 37,6 °C, 98.6 °F → 37 °C,
+"no lo puedo medir" → faltante y "80-90" → inválido), el formato de `marcar_faltante`, la coincidencia entre la explicación SHAP y
 la predicción, el filtro por paciente del RAG, el caso sin evidencia y **ocho tests de mutación del
 verificador**: se toma un resumen correcto y se lo rompe a propósito (probabilidad cambiada, nota
 inventada, nota de otro paciente, faltante omitido, antecedentes sin evidencia y ausencia de citas
-con evidencia). El verificador detecta los seis tipos de error. También hay tres tests de las
-señales de alarma y uno que controla que un dato faltante no suba el riesgo. Resultado: 30/30.
+con evidencia). El verificador detecta los seis tipos de error. También hay ocho tests de las
+señales de alarma (incluidas frases negadas como "no tengo dolor de pecho intenso", que no deben
+disparar una alarma) y uno que controla que un dato faltante no suba el riesgo. Resultado: 40/40.
 
 ### 7.2 Benchmark de 8 casos con chequeos automáticos
 
@@ -318,9 +319,13 @@ Se corrigió y se agregó un test.
 4. **La urgencia no llegaba al médico.** En esa misma prueba, la paciente escribió "No puedo
    respirar" y el agente le indicó llamar al 107, pero el resumen no lo mencionaba. Se agregó la
    detección de señales de alarma (sección 2) y el caso C8 del benchmark.
-5. **Evaluar la evaluación.** Dos de los "errores" del sistema eran errores del juez o del chequeo
+5. **Las alarmas por palabras clave no entendían la negación.** En las pruebas de la interfaz,
+   "No tengo dolor de pecho intenso ni me desmayé" generaba dos señales de alarma. Ahora una
+   coincidencia no cuenta si en las tres palabras anteriores de la misma frase hay "no", "ni" o
+   "sin". La ventana es corta a propósito: perder una alarma real es peor que mostrar una de más.
+6. **Evaluar la evaluación.** Dos de los "errores" del sistema eran errores del juez o del chequeo
    (sección 7.4). Sin revisión manual se habrían reportado como fallas del agente.
-6. **Dependencia del servicio gratuito.** `gemini-2.5-flash` dejó de estar disponible para cuentas
+7. **Dependencia del servicio gratuito.** `gemini-2.5-flash` dejó de estar disponible para cuentas
    nuevas durante el desarrollo y los modelos principales se saturaron. Los modelos de respaldo
    mantuvieron el sistema funcionando, pero el generador y el juez terminaron siendo el mismo modelo,
    lo que introduce riesgo de autopreferencia.
