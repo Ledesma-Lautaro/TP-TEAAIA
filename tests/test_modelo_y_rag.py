@@ -18,6 +18,13 @@ def test_explicacion_coincide_con_la_prediccion():
         assert abs(explicar(caso)["probabilidad"] - predecir(caso)["probabilidad"]) < 0.002
 
 
+def test_un_dato_faltante_no_cuenta_como_signo_de_alarma():
+    sin_mediciones = dict(CASO_B, temp=None, fr=None, pleur=None)
+    aportes = {a["campo"]: a["aporte_logodds"] for a in explicar(sin_mediciones)["todos"]}
+    assert all(abs(aportes[c]) < 0.5 for c in ("temp", "fr", "fc", "pleur"))
+    assert predecir(sin_mediciones)["clase"] == "no neumonía"
+
+
 def test_rag_solo_devuelve_notas_del_paciente():
     for pid in ["P-0217", "P-0102", "P-0455", "P-0640"]:
         r = recuperar_antecedentes(pid)

@@ -13,86 +13,86 @@
     "pleur",
     "epoc"
   ],
-  "arboles": 95,
-  "umbral": 0.13,
+  "arboles": 112,
+  "umbral": 0.09,
   "criterio_umbral": "el más alto con recall >= 0.85 en validación",
   "prevalencia_test": 0.156,
   "test": {
     "n": 963,
-    "auroc": 0.922,
-    "auprc": 0.808,
-    "recall_sensibilidad": 0.86,
-    "especificidad": 0.851,
-    "precision_vpp": 0.516,
-    "f1": 0.645,
+    "auroc": 0.921,
+    "auprc": 0.803,
+    "recall_sensibilidad": 0.9,
+    "especificidad": 0.803,
+    "precision_vpp": 0.458,
+    "f1": 0.607,
     "matriz_confusion": {
-      "VN": 692,
-      "FP": 121,
-      "FN": 21,
-      "VP": 129
+      "VN": 653,
+      "FP": 160,
+      "FN": 15,
+      "VP": 135
     }
   },
-  "auroc_entrenamiento": 0.962,
-  "auroc_test_regresion_logistica": 0.924,
+  "auroc_entrenamiento": 0.961,
+  "auroc_test_regresion_logistica": 0.922,
   "subgrupos_test": {
     "sexo=F": {
       "n": 519,
-      "auroc": 0.926,
-      "auprc": 0.821,
-      "recall_sensibilidad": 0.878,
-      "especificidad": 0.854,
-      "precision_vpp": 0.529,
-      "f1": 0.661,
+      "auroc": 0.922,
+      "auprc": 0.807,
+      "recall_sensibilidad": 0.902,
+      "especificidad": 0.796,
+      "precision_vpp": 0.454,
+      "f1": 0.604,
       "matriz_confusion": {
-        "VN": 373,
-        "FP": 64,
-        "FN": 10,
-        "VP": 72
+        "VN": 348,
+        "FP": 89,
+        "FN": 8,
+        "VP": 74
       }
     },
     "sexo=M": {
       "n": 444,
-      "auroc": 0.918,
-      "auprc": 0.796,
-      "recall_sensibilidad": 0.838,
-      "especificidad": 0.848,
-      "precision_vpp": 0.5,
-      "f1": 0.626,
+      "auroc": 0.92,
+      "auprc": 0.799,
+      "recall_sensibilidad": 0.897,
+      "especificidad": 0.811,
+      "precision_vpp": 0.462,
+      "f1": 0.61,
       "matriz_confusion": {
-        "VN": 319,
-        "FP": 57,
-        "FN": 11,
-        "VP": 57
+        "VN": 305,
+        "FP": 71,
+        "FN": 7,
+        "VP": 61
       }
     },
     "edad<65": {
       "n": 782,
-      "auroc": 0.909,
-      "auprc": 0.768,
-      "recall_sensibilidad": 0.847,
-      "especificidad": 0.874,
-      "precision_vpp": 0.491,
-      "f1": 0.622,
+      "auroc": 0.911,
+      "auprc": 0.761,
+      "recall_sensibilidad": 0.878,
+      "especificidad": 0.836,
+      "precision_vpp": 0.434,
+      "f1": 0.581,
       "matriz_confusion": {
-        "VN": 598,
-        "FP": 86,
-        "FN": 15,
-        "VP": 83
+        "VN": 572,
+        "FP": 112,
+        "FN": 12,
+        "VP": 86
       }
     },
     "edad>=65": {
       "n": 181,
-      "auroc": 0.93,
-      "auprc": 0.879,
-      "recall_sensibilidad": 0.885,
-      "especificidad": 0.729,
-      "precision_vpp": 0.568,
-      "f1": 0.692,
+      "auroc": 0.918,
+      "auprc": 0.869,
+      "recall_sensibilidad": 0.942,
+      "especificidad": 0.628,
+      "precision_vpp": 0.505,
+      "f1": 0.658,
       "matriz_confusion": {
-        "VN": 94,
-        "FP": 35,
-        "FN": 6,
-        "VP": 46
+        "VN": 81,
+        "FP": 48,
+        "FN": 3,
+        "VP": 49
       }
     }
   }

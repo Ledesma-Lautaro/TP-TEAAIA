@@ -55,6 +55,10 @@ def generar(n: int = N_CONSULTAS, semilla: int = SEMILLA) -> pd.DataFrame:
     df.loc[rng.random(n) < 0.10, "spo2"] = np.nan
     errores = rng.random(n) < 0.01
     df.loc[errores, "neumonia"] = 1 - df.loc[errores, "neumonia"]
+    df.loc[rng.random(n) < 0.12, "temp"] = np.nan
+    df.loc[rng.random(n) < 0.25, "fr"] = np.nan
+    for sintoma_binario in ["tos_prod", "disnea", "pleur", "epoc"]:
+        df.loc[rng.random(n) < 0.05, sintoma_binario] = np.nan
     return df
 
 
