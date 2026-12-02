@@ -6,7 +6,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from preconsulta.agente.grafo import construir_grafo, desde_formulario
 from preconsulta.agente.herramientas import CAMPOS_ENTREVISTA, ficha_paciente
-from preconsulta.agente.llm import descripcion_llm, usa_plantilla
+from preconsulta.agente.llm import descripcion_llm, modelos_candidatos, usa_plantilla
 from preconsulta.agente.validacion import BINARIAS, ETIQUETAS, validar_dato
 from preconsulta.config import RUTA_CASOS, RUTA_METRICAS, RUTA_PACIENTES, VARIABLES
 
@@ -82,7 +82,7 @@ with st.sidebar:
     if st.button("Empezar de nuevo"):
         reiniciar(id_paciente)
     proveedor, modelo = descripcion_llm()
-    st.caption(f"LLM: {proveedor} · {modelo}")
+    st.caption(f"LLM: {proveedor} · {modelo}" + (" (con modelos de respaldo si está saturado)" if len(modelos_candidatos()) > 1 else ""))
 
 ficha = ficha_paciente(id_paciente)
 tab_paciente, tab_medico, tab_traza = st.tabs(["👤 Paciente", "🩺 Médico", "🔍 Cómo se generó"])
@@ -108,6 +108,8 @@ with tab_paciente:
         problemas = {c: r for c, r in revision.items() if r["estado"] in {"fuera_de_rango", "invalido"}}
         for r in problemas.values():
             st.warning(f"**{r['etiqueta']}**: {r['mensaje']}")
+        if all(revision[c]["estado"] == "faltante" for c in ["motivo", "temp", "spo2", "fr", "fc"]):
+            st.info("Faltan el motivo y todos los signos vitales: la estimación del clasificador va a ser poco informativa.")
         if enviar:
             if problemas:
                 st.error("Corregí los valores marcados antes de enviar.")
@@ -153,8 +155,9 @@ with tab_medico:
         st.markdown(f"**Motivo:** {resumen['motivo']}")
         c1, c2, c3 = st.columns(3)
         c1.metric("Probabilidad de neumonía", f"{p['probabilidad']:.2f}", help="Estimación del clasificador, no es un diagnóstico")
-        c2.metric("Umbral", f"{p['umbral']:.2f}")
-        c3.metric("Clase", p["clase"])
+        c2.metric("Umbral de cribado", f"{p['umbral']:.2f}", help="Se eligió bajo a propósito para no perder neumonías (recall ≥ 0,85 en validación), así que muchos casos con riesgo bajo quedan por encima")
+        c3.metric("Cribado", "Sobre el umbral" if p["clase"] == "neumonía" else "Bajo el umbral",
+                  help="Sobre el umbral significa que conviene que el médico descarte neumonía, no que el paciente la tenga")
 
         st.markdown(f"#### {etiqueta('Paciente')} Lo que declaró", unsafe_allow_html=True)
         for item in resumen["declarado_por_paciente"]:
