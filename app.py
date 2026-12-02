@@ -6,7 +6,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 
 from preconsulta.agente.grafo import construir_grafo, desde_formulario
 from preconsulta.agente.herramientas import CAMPOS_ENTREVISTA, ficha_paciente
-from preconsulta.agente.llm import descripcion_llm
+from preconsulta.agente.llm import descripcion_llm, usa_plantilla
 from preconsulta.agente.validacion import BINARIAS, ETIQUETAS, validar_dato
 from preconsulta.config import RUTA_METRICAS, RUTA_PACIENTES, VARIABLES
 
@@ -36,6 +36,7 @@ def etiqueta(fuente):
 def reiniciar(id_paciente):
     st.session_state.hilo = f"{id_paciente}-{uuid.uuid4().hex[:8]}"
     st.session_state.resultado = None
+    st.session_state.error = None
 
 
 def config():
@@ -43,11 +44,21 @@ def config():
 
 
 def ejecutar(entrada):
+    st.session_state.error = None
     try:
         with st.spinner("El agente está trabajando…"):
             st.session_state.resultado = grafo().invoke(entrada, config())
     except Exception as error:
-        st.error(f"No se pudo llamar al LLM: {error}\n\nRevisá que el archivo .env tenga GOOGLE_API_KEY (ver .env.example).")
+        st.session_state.error = (
+            f"El agente no pudo responder: {error}\n\n"
+            "Revisá la terminal donde corre Streamlit para ver el detalle, y que el archivo .env "
+            "(en la carpeta del proyecto, junto a app.py) tenga GOOGLE_API_KEY=tu-clave."
+        )
+
+
+def mostrar_error():
+    if st.session_state.get("error"):
+        st.error(st.session_state.error)
 
 
 pacientes = json.loads(RUTA_PACIENTES.read_text(encoding="utf-8"))
@@ -94,7 +105,8 @@ with tab_paciente:
                 st.error("Corregí los valores marcados antes de enviar.")
             else:
                 ejecutar(desde_formulario(id_paciente, datos))
-                if st.session_state.resultado:
+                mostrar_error()
+                if st.session_state.resultado and not st.session_state.error:
                     st.success("Listo. El resumen está en la pestaña Médico.")
     else:
         estado = grafo().get_state(config()).values
@@ -105,9 +117,14 @@ with tab_paciente:
                 st.chat_message("assistant").write(m.text)
         if not estado.get("messages"):
             st.chat_message("assistant").write(SALUDO)
+        mostrar_error()
+        sin_llm = usa_plantilla()
+        if sin_llm:
+            st.warning("El chat necesita un LLM y no hay ninguno configurado. Creá el archivo .env a partir de "
+                       ".env.example con tu GOOGLE_API_KEY y reiniciá Streamlit, o usá el modo Formulario.")
         if estado.get("resumen"):
             st.success("Entrevista terminada. El resumen está en la pestaña Médico.")
-        elif texto := st.chat_input("Escribí tu respuesta"):
+        elif texto := st.chat_input("Escribí tu respuesta", disabled=sin_llm):
             entrada = {"messages": [HumanMessage(texto)]}
             if not estado:
                 entrada = {"id_paciente": id_paciente, "messages": [AIMessage(SALUDO), HumanMessage(texto)]}
@@ -165,7 +182,7 @@ with tab_traza:
         for paso in resultado["traza"]:
             st.markdown(f"- {paso}")
         st.markdown("#### Validación de datos")
-        st.dataframe([{"Dato": v["etiqueta"], "Estado": v["estado"], "Valor": v["valor"], "Nota": v["mensaje"]} for v in resultado["validacion"].values()],
+        st.dataframe([{"Dato": v["etiqueta"], "Estado": v["estado"], "Valor": "" if v["valor"] is None else str(v["valor"]), "Nota": v["mensaje"]} for v in resultado["validacion"].values()],
                      hide_index=True, width="stretch")
         if resultado.get("antecedentes"):
             a = resultado["antecedentes"]
