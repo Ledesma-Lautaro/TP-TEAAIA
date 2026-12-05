@@ -9,8 +9,6 @@ valida los datos, ejecuta un clasificador de neumonía (XGBoost), recupera notas
 paciente (RAG) y genera un resumen para el médico que separa lo declarado por el paciente, el
 resultado del clasificador y los antecedentes citados, y señala la información faltante.
 
-> ⚠️ Prueba de concepto **académica**. Todos los datos y las historias clínicas son **simulados**.
-> No es un dispositivo médico ni da diagnósticos.
 
 - Informe: [docs/INFORME.md](docs/INFORME.md)
 - Resultados de la evaluación: [resultados/](resultados/)
