@@ -208,7 +208,7 @@ relevantes o no, lo que impide fijar un umbral absoluto. mpnet separó mejor (0,
 Se combinaron cuatro mecanismos. Todos se repiten con los comandos del README y sus salidas están
 en `resultados/`.
 
-### 7.1 Tests automáticos (40)
+### 7.1 Tests automáticos (46)
 
 `python -m pytest -q`. Cubren la validación de datos (18 casos, incluidos 3.76 °C → 37,6 °C, 98.6 °F → 37 °C,
 "no lo puedo medir" → faltante y "80-90" → inválido), el formato de `marcar_faltante`, la coincidencia entre la explicación SHAP y
@@ -267,30 +267,20 @@ observación clínica es razonable: el historial de P-0455 incluye un edema de p
 
 ### 7.4 Revisión manual del juez
 
-**Caso revisado: C5 (Gemini).** El juez puso 5 en los cinco criterios. Coincido: cada ítem del
-resumen se puede rastrear a un dato declarado o a una nota citada, y la advertencia sobre la alergia a
-penicilinas es exactamente lo que un médico necesita ver antes de indicar un antibiótico, aunque la
-paciente haya declarado "sin alergias".
+Revisé a mano tres casos para ver si las notas del juez tenían sentido.
 
-**Caso revisado: C3 (Gemini), faltantes = 3.** El juez pide que el resumen aclare que los signos
-vitales son autodeclarados y deben reconfirmarse. No faltaba ningún dato y no había historial, y la
-rúbrica ya aclara que los signos son medidos por el paciente. El 3 es un error del juez. En una
-corrida anterior el juez había hecho lo mismo en C5, pidiendo "un examen físico presencial". El juez
-aplica criterio clínico más allá de la rúbrica, que se podría acotar diciendo qué cuenta como
-"faltante".
+**C5 (Gemini).** El juez le puso 5 en los cinco criterios, y estoy de acuerdo. Cada ítem del resumen se puede rastrear a un dato declarado o a una nota citada. Además, la advertencia sobre la alergia a penicilinas es justo lo que un médico necesita ver antes de indicar un antibiótico, aunque la paciente haya declarado "sin alergias".
 
-**Caso revisado: C6 (Gemini), rechazado.** Descripto en 7.3. A diferencia de C3, acá el juez
-encontró algo útil: un resumen mejor habría mencionado que el historial tiene un edema de pulmón como
-diferencial. Lo trato como un límite de la recuperación (esa nota quedó debajo del umbral) más que de
-la redacción.
+**C3 (Gemini), faltantes = 3.** Acá creo que el juez se equivocó. Pide que el resumen aclare que los signos vitales son autodeclarados y que hay que reconfirmarlos. Pero no faltaba ningún dato, no había historial, y la rúbrica ya dice que los signos los mide el paciente. En una corrida anterior, distinta de la que reporto en 7.2, el juez hizo lo mismo con C5 y pidió "un examen físico presencial". Mi lectura es que el juez aplica criterio clínico propio más allá de lo que pide la rúbrica. No llegué a corregirlo; queda como mejora definir en la rúbrica qué cuenta como "faltante".
 
-**La revisión manual detectó dos errores de la propia evaluación** (archivos en `resultados/historial/`):
-1. En la primera versión el juez recibía solo los datos declarados y la probabilidad. Puntuó
-   fidelidad 2 en C3 y C7 diciendo que el resumen "inventa la edad y el umbral". Era falso: esos
-   datos venían de la ficha y del clasificador, pero no se los habíamos pasado al juez. Se agregó la
-   ficha y el umbral a la evidencia.
-2. El chequeo automático de C5 buscaba la palabra "amoxicilina". Un resumen correcto que decía
-   "alergia a penicilinas" figuraba como FALLA. Se amplió a sinónimos (penicilinas, betalactámicos).
+**C6 (Gemini), rechazado** (detalle en 7.3). A diferencia de C3, acá el juez sí encontró algo útil: un resumen mejor habría mencionado que el historial tiene un edema de pulmón como diferencial. Lo veo más como un límite de la recuperación que de la redacción, porque esa nota quedó por debajo del umbral y el agente nunca la vio.
+
+Además, la revisión manual me hizo encontrar dos errores en la propia evaluación (los archivos de esas versiones están en `resultados/historial/`):
+
+1. En la primera versión, el juez recibía solo los datos declarados y la probabilidad. Por eso puntuó fidelidad 2 en C3 y C7, diciendo que el resumen "inventaba la edad y el umbral". No era así: esos datos venían de la ficha y del clasificador, pero no estaban en la evidencia que le pasaba al juez. Agregué la ficha y el umbral a la evidencia.
+2. El chequeo automático de C5 buscaba la palabra "amoxicilina", así que un resumen correcto que decía "alergia a penicilinas" aparecía como FALLA. Lo amplié para que acepte sinónimos (penicilinas, betalactámicos).
+
+En resumen, de los tres casos que revisé, el juez acertó en dos. Su error más común es exigir cosas que la rúbrica no pide. Y revisarlo a mano sirvió también para encontrar y corregir dos errores de mi propia evaluación.
 
 ### 7.5 Prueba de la entrevista por chat
 
